@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
-import { ArrowLeft, CheckCircle2, RefreshCw, ShieldCheck, Upload } from "lucide-react";
+import { ArrowLeft, RefreshCw, ShieldCheck, Upload } from "lucide-react";
 
 type ApplicationSession = {
   applicationId: string;
