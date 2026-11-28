@@ -19,6 +19,7 @@ type Participation = {
     id: string; userId: string; fullName: string; email: string; authorityBasis: AuthorityBasis;
     authorityReference: string | null; effectiveAt: string; expiresAt: string | null;
     revokedAt: string | null; revocationReason: string | null;
+    membershipStatus: string; accountStatus: string; approvalStatus: string;
   }>;
   consentHistory: Array<{
     id: string; action: "opted_in" | "opted_out"; consentVersion: string | null;
@@ -32,7 +33,7 @@ const labels: Record<AuthorityBasis, string> = {
   organization_owner_approval: "Organisation Owner approval",
   organization_admin_approval: "Organisation Administrator approval",
   documented_delegation: "Documented delegation",
-  legal_representative_verification: "Verified legal representative",
+  legal_representative_verification: "Legal representative authority record",
 };
 
 async function request<T>(path: string, init?: RequestInit): Promise<T> {
@@ -170,10 +171,11 @@ function OrganizationCard({ organization }: { organization: Organization }) {
             </form>
             <div className="mt-3 space-y-2">{data.representatives.map((rep) => {
               const expired = rep.expiresAt ? new Date(rep.expiresAt).getTime() <= Date.now() : false;
-              const current = !rep.revokedAt && !expired && new Date(rep.effectiveAt).getTime() <= Date.now();
+              const eligible = rep.membershipStatus === "active" && rep.accountStatus === "active" && rep.approvalStatus === "approved";
+              const current = !rep.revokedAt && !expired && new Date(rep.effectiveAt).getTime() <= Date.now() && eligible;
               return <div key={rep.id} className="flex flex-wrap items-center justify-between gap-2 rounded-lg bg-[var(--surface)] p-3">
                 <div><p className="text-sm font-semibold text-[var(--ink)]">{rep.fullName} · {rep.email}</p><p className="muted mt-1 text-xs">{labels[rep.authorityBasis]}{rep.expiresAt ? ` · Expires ${new Date(rep.expiresAt).toLocaleDateString()}` : ""}{rep.revocationReason ? ` · ${rep.revocationReason}` : ""}</p></div>
-                <div className="flex items-center gap-2"><span className="text-xs text-[var(--muted)]">{rep.revokedAt ? "Revoked" : expired ? "Expired" : current ? "Active" : "Scheduled"}</span>{current && <button type="button" onClick={() => void revoke(rep.id)} disabled={busy} className="text-xs font-semibold text-rose-700 underline">Revoke</button>}</div>
+                <div className="flex items-center gap-2"><span className="text-xs text-[var(--muted)]">{rep.revokedAt ? "Revoked" : expired ? "Expired" : !eligible ? "Not currently eligible" : current ? "Active" : "Scheduled"}</span>{current && <button type="button" onClick={() => void revoke(rep.id)} disabled={busy} className="text-xs font-semibold text-rose-700 underline">Revoke</button>}</div>
               </div>;
             })}</div>
           </div>
