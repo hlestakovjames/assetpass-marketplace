@@ -23,7 +23,8 @@ type Participation = {
     membershipStatus: string; accountStatus: string; approvalStatus: string;
   }>;
   consentHistory: Array<{
-    id: string; action: "opted_in" | "opted_out"; consentVersion: string | null;
+    id: string; action: "opted_in" | "opted_out"; sourceApplication: "assetpass_app" | "marketplace";
+    authorityRoleKey: string; authorityMembershipId: string; consentVersion: string | null;
     acknowledgementText: string | null; reason: string | null; recordedAt: string;
     actorName: string; actorEmail: string;
   }>;
@@ -99,7 +100,7 @@ function OrganizationCard({ organization }: { organization: Organization }) {
     try {
       await request(`/organizations/${organization.id}/application-entitlements/marketplace/opt-in`, {
         method: "POST", headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ acknowledgementAccepted: true, consentVersion: data.consentVersion }),
+        body: JSON.stringify({ acknowledgementAccepted: true, consentVersion: data.consentVersion, sourceApplication: "marketplace" }),
       });
       setAcknowledged(false); await refresh(); setNotice("Organisation Marketplace participation is active.");
     } catch (cause) { setError(cause instanceof Error ? cause.message : "Unable to enable Marketplace participation."); }
@@ -113,7 +114,7 @@ function OrganizationCard({ organization }: { organization: Organization }) {
     setBusy(true); setError(""); setNotice("");
     try {
       await request(`/organizations/${organization.id}/application-entitlements/marketplace/revoke`, {
-        method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ reason: reason.trim() }),
+        method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ reason: reason.trim(), sourceApplication: "marketplace" }),
       });
       await refresh(); setNotice("Marketplace participation and active representative grants were revoked.");
     } catch (cause) { setError(cause instanceof Error ? cause.message : "Unable to turn off Marketplace participation."); }
