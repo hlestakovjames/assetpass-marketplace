@@ -194,7 +194,7 @@ function OrganizationCard({ organization }: { organization: Organization }) {
       )}
       <div className="mt-5 border-t border-[var(--line)] pt-4">
         <h4 className="text-sm font-bold text-[var(--navy)]">Consent history</h4>
-        <div className="mt-2 space-y-2">{data?.consentHistory.map((entry) => <div key={entry.id} className="rounded-lg bg-[var(--surface)] p-3"><p className="text-xs font-semibold text-[var(--ink)]">{entry.action === "opted_in" ? "Participation enabled" : "Participation disabled"} by {entry.actorName}</p><p className="muted mt-1 text-xs">{new Date(entry.recordedAt).toLocaleString()}{entry.consentVersion ? ` · Version ${entry.consentVersion}` : ""}{entry.reason ? ` · ${entry.reason}` : ""}</p></div>)}</div>
+        <div className="mt-2 space-y-2">{data?.consentHistory.map((entry) => <div key={entry.id} className="rounded-lg bg-[var(--surface)] p-3"><p className="text-xs font-semibold text-[var(--ink)]">{entry.action === "opted_in" ? "Participation enabled" : "Participation disabled"} by {entry.actorName}</p><p className="muted mt-1 text-xs">{new Date(entry.recordedAt).toLocaleString()} · Via {entry.sourceApplication === "assetpass_app" ? "AssetPass App" : "Marketplace"} · Authorised as {entry.authorityRoleKey.replaceAll("_", " ")}{entry.consentVersion ? ` · Version ${entry.consentVersion}` : ""}{entry.reason ? ` · ${entry.reason}` : ""}</p></div>)}</div>
       </div>
     </article>
   );
