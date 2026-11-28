@@ -12,6 +12,7 @@ export function AccountHome() {
   const { user, status, logout, retrySessionRestore } = useAuth();
   const [busy, setBusy] = useState(false);
   const [acknowledgement, setAcknowledgement] = useState(false);
+  const [marketplaceTermsAccepted, setMarketplaceTermsAccepted] = useState(false);
   const [error, setError] = useState("");
 
   useEffect(() => {
@@ -19,6 +20,10 @@ export function AccountHome() {
   }, [status, router]);
 
   async function handleMarketplaceOptIn() {
+    if (!marketplaceTermsAccepted) {
+      setError("Accept the current Marketplace terms before continuing.");
+      return;
+    }
     if (!acknowledgement) {
       setError("Confirm the Marketplace participation acknowledgement before continuing.");
       return;
@@ -28,6 +33,7 @@ export function AccountHome() {
     try {
       await optInMarketplace();
       setAcknowledgement(false);
+      setMarketplaceTermsAccepted(false);
     } catch (cause) {
       setError(cause instanceof Error ? cause.message : "Unable to activate Marketplace participation.");
     } finally {
@@ -122,6 +128,17 @@ export function AccountHome() {
               </button>
             ) : (
               <div className="mt-4">
+                <label className="mb-3 flex items-start gap-3 text-sm leading-6 text-[var(--ink)]">
+                  <input
+                    type="checkbox"
+                    checked={marketplaceTermsAccepted}
+                    onChange={(event) => setMarketplaceTermsAccepted(event.target.checked)}
+                    className="mt-1 h-4 w-4 rounded border-slate-300"
+                  />
+                  <span>
+                    I accept the current <Link href="/terms" className="font-semibold text-[var(--teal-dark)] underline">Marketplace participation terms</Link>, version 2026-11-28.v1. I understand these are interim conditions and final legally reviewed terms are required before live transactions.
+                  </span>
+                </label>
                 <label className="flex items-start gap-3 text-sm leading-6 text-[var(--ink)]">
                   <input
                     type="checkbox"
@@ -136,7 +153,7 @@ export function AccountHome() {
                 <button
                   type="button"
                   onClick={() => void handleMarketplaceOptIn()}
-                  disabled={busy || !acknowledgement}
+                  disabled={busy || !acknowledgement || !marketplaceTermsAccepted}
                   className="mt-4 min-h-11 rounded-xl bg-[var(--teal)] px-5 text-sm font-bold text-white hover:bg-[var(--teal-dark)] disabled:opacity-50"
                 >
                   {busy ? "Activating…" : "Opt in to Marketplace"}

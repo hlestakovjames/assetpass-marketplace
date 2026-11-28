@@ -69,6 +69,18 @@ The frontend/backend boundary, domain ownership, public/private data rules, iden
 ## Deployment
 
 For each deployment, configure server-only `ASSET_PASS_BACKEND_ORIGIN` (HTTPS backend origin in production) and `ASSET_PASS_PUBLIC_ORIGIN` (the exact Marketplace origin), plus `NEXT_PUBLIC_ASSETPASS_APP_ORIGIN` for the canonical registration link. The backend `APP_ORIGIN` should remain the canonical App origin, while backend `TRUSTED_ORIGINS` must include both the exact App and Marketplace origins. Password-reset requests forward the Marketplace `Origin`; the backend uses it only when it exactly matches a trusted origin, so the reset email returns to the correct host. Configure these values in the Vercel environment for the intended deployment; missing production BFF origins intentionally return 503. Do not hardcode a future custom domain.
+## Phase 1 Marketplace registration — in development
+
+Draft Marketplace implementation: [PR #20](https://github.com/hlestakovjames/assetpass-marketplace/pull/20). Backend dependencies: individual registration [PR #32](https://github.com/hlestakovjames/assetpass-backend/pull/32) stacked on approval-gate [PR #26](https://github.com/hlestakovjames/assetpass-backend/pull/26), and organisation channel support [PR #33](https://github.com/hlestakovjames/assetpass-backend/pull/33) stacked on type-first organisation onboarding [PR #27](https://github.com/hlestakovjames/assetpass-backend/pull/27).
+
+- Individual registration creates the central identity and grants Marketplace only. Terms, privacy acknowledgement, Marketplace terms and explicit Marketplace participation are recorded separately.
+- Organisation registration begins with organisation type and registration status, then collects conditional details and representative authority. It creates a pending organisation application without creating a personal account.
+- The backend derives the registration channel from the trusted browser Origin. The client cannot choose which application's entitlement is granted.
+- Existing AssetPass identities should sign in and explicitly opt into Marketplace rather than create a duplicate identity.
+- Marketplace and App retain independent entitlements and separate host-only sessions.
+
+These changes remain draft/unmerged. The backend requires the exact Marketplace origin in `TRUSTED_ORIGINS`; configure `MARKETPLACE_ORIGIN` when more than one non-App origin is trusted. No deployed environment configuration has been changed.
+
 ## Phase 1 participant entitlement controls — in development
 
 Draft integration: [PR #17](https://github.com/hlestakovjames/assetpass-marketplace/pull/17), dependent on backend [PR #25](https://github.com/hlestakovjames/assetpass-backend/pull/25).
