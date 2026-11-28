@@ -183,11 +183,10 @@ function OrganizationCard({ organization }: { organization: Organization }) {
             </form>
             <div className="mt-3 space-y-2">{data.representatives.map((rep) => {
               const expired = rep.expired;
-              const eligible = rep.membershipStatus === "active" && rep.accountStatus === "active" && rep.approvalStatus === "approved";
               const current = rep.currentlyEffective;
               return <div key={rep.id} className="flex flex-wrap items-center justify-between gap-2 rounded-lg bg-[var(--surface)] p-3">
                 <div><p className="text-sm font-semibold text-[var(--ink)]">{rep.fullName} · {rep.email}</p><p className="muted mt-1 text-xs">{labels[rep.authorityBasis]}{rep.expiresAt ? ` · Expires ${new Date(rep.expiresAt).toLocaleDateString()}` : ""}{rep.revocationReason ? ` · ${rep.revocationReason}` : ""}</p></div>
-                <div className="flex items-center gap-2"><span className="text-xs text-[var(--muted)]">{rep.revokedAt ? "Revoked" : expired ? "Expired" : !eligible ? "Not currently eligible" : current ? "Active" : "Scheduled"}</span>{current && <button type="button" onClick={() => void revoke(rep.id)} disabled={busy} className="text-xs font-semibold text-rose-700 underline">Revoke</button>}</div>
+                <div className="flex items-center gap-2"><span className="text-xs text-[var(--muted)]">{rep.revokedAt ? "Revoked" : expired ? "Expired" : rep.scheduled ? "Scheduled" : current ? "Active" : "Not currently eligible"}</span>{current && <button type="button" onClick={() => void revoke(rep.id)} disabled={busy} className="text-xs font-semibold text-rose-700 underline">Revoke</button>}</div>
               </div>;
             })}</div>
           </div>
