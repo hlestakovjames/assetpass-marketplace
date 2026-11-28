@@ -318,7 +318,8 @@ export function MarketplaceRegistrationForm() {
         {mode === "organization" && (
           <div className="mt-5 rounded-2xl bg-[var(--surface)] p-4 text-sm leading-6 text-[var(--ink)]">
             {applicationId && <p className="font-semibold">Application reference: {applicationId}</p>}
-            <p className="mt-2">The organisation will remain under review until Platform Administration makes a decision. No personal account has been created. After approval, the named representative must create or use an AssetPass identity with the same representative email to accept the organisation claim invitation.</p>
+            <p className="mt-2">The organisation will remain under review until Platform Administration makes a decision. No personal account has been created. Use the restricted application status page to upload the required representative-authority and registration/establishment evidence.</p>
+            <p className="mt-2">After approval, the named representative must create or use an approved AssetPass identity with the same representative email to accept the organisation claim invitation.</p>
             <p className="mt-2">Email verification is optional and does not delay review.</p>
           </div>
         )}
