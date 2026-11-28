@@ -157,6 +157,7 @@ export function AccountHome() {
 
           <OrganizationMarketplaceAccess organizations={(user.organizations ?? []) as Array<{
             id: string; displayName: string; category: string; status: string; permissions: string[];
+            roles?: Array<{ key: string; name: string }>;
           }>} />
 
           <div className="mt-8 flex flex-wrap items-center justify-between gap-3 border-t border-[var(--line)] pt-6">
