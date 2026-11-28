@@ -229,7 +229,6 @@ export function MarketplaceRegistrationForm() {
           termsAccepted: true,
           privacyNoticeAcknowledged: true,
           marketplaceTermsAccepted: true,
-          marketplaceTermsAccepted: true,
           marketplaceParticipationAccepted: true,
         }),
       });
@@ -265,6 +264,7 @@ export function MarketplaceRegistrationForm() {
           registrationRelationship: organization.registrationRelationship.trim(),
           authorityConfirmation: "yes",
           privacyNoticeAcknowledged: true,
+          marketplaceTermsAccepted: true,
           marketplaceParticipationAccepted: true,
           organizationDisplayName: organization.organizationDisplayName.trim(),
           organizationType: organization.organizationType,
