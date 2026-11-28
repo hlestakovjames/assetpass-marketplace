@@ -21,6 +21,7 @@ type Participation = {
     authorityReference: string | null; effectiveAt: string; expiresAt: string | null;
     revokedAt: string | null; revocationReason: string | null;
     membershipStatus: string; accountStatus: string; approvalStatus: string;
+    expired: boolean; scheduled: boolean; currentlyEffective: boolean;
   }>;
   consentHistory: Array<{
     id: string; action: "opted_in" | "opted_out"; sourceApplication: "assetpass_app" | "marketplace";
@@ -181,9 +182,9 @@ function OrganizationCard({ organization }: { organization: Organization }) {
               <button type="submit" disabled={busy || !memberId || ((basis === "documented_delegation" || basis === "legal_representative_verification") && !reference.trim())} className="min-h-10 rounded-lg bg-[var(--navy)] px-4 text-sm font-bold text-white disabled:opacity-50">Grant representative authority</button>
             </form>
             <div className="mt-3 space-y-2">{data.representatives.map((rep) => {
-              const expired = rep.expiresAt ? new Date(rep.expiresAt).getTime() <= Date.now() : false;
+              const expired = rep.expired;
               const eligible = rep.membershipStatus === "active" && rep.accountStatus === "active" && rep.approvalStatus === "approved";
-              const current = !rep.revokedAt && !expired && new Date(rep.effectiveAt).getTime() <= Date.now() && eligible;
+              const current = rep.currentlyEffective;
               return <div key={rep.id} className="flex flex-wrap items-center justify-between gap-2 rounded-lg bg-[var(--surface)] p-3">
                 <div><p className="text-sm font-semibold text-[var(--ink)]">{rep.fullName} · {rep.email}</p><p className="muted mt-1 text-xs">{labels[rep.authorityBasis]}{rep.expiresAt ? ` · Expires ${new Date(rep.expiresAt).toLocaleDateString()}` : ""}{rep.revocationReason ? ` · ${rep.revocationReason}` : ""}</p></div>
                 <div className="flex items-center gap-2"><span className="text-xs text-[var(--muted)]">{rep.revokedAt ? "Revoked" : expired ? "Expired" : !eligible ? "Not currently eligible" : current ? "Active" : "Scheduled"}</span>{current && <button type="button" onClick={() => void revoke(rep.id)} disabled={busy} className="text-xs font-semibold text-rose-700 underline">Revoke</button>}</div>
