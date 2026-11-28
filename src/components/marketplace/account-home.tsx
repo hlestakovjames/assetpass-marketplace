@@ -6,6 +6,7 @@ import { useRouter } from "next/navigation";
 import { ArrowRight, LogOut, ShieldCheck, UserRound } from "lucide-react";
 import { useAuth } from "@/features/authentication/auth-provider";
 import { optInMarketplace, revokeMarketplace } from "@/features/authentication/auth-client";
+import { OrganizationMarketplaceAccess } from "@/components/marketplace/organization-marketplace-access";
 
 export function AccountHome() {
   const router = useRouter();
@@ -199,6 +200,11 @@ export function AccountHome() {
               </p>
             </section>
           )}
+          <OrganizationMarketplaceAccess organizations={(user.organizations ?? []) as Array<{
+            id: string; displayName: string; category: string; status: string; permissions: string[];
+            roles?: Array<{ key: string; name: string }>;
+          }>} />
+
           <div className="mt-8 flex flex-wrap items-center justify-between gap-3 border-t border-[var(--line)] pt-6">
             <Link href="/" className="text-sm font-semibold text-[var(--teal-dark)] hover:underline">Continue exploring Marketplace</Link>
             <button onClick={() => void handleLogout()} className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-rose-200 px-4 text-sm font-semibold text-rose-700 hover:bg-rose-50"><LogOut size={15}/> Sign out</button>
