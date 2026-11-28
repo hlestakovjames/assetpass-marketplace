@@ -138,8 +138,10 @@ export function MarketplaceRegistrationForm() {
   const [organization, setOrganization] = useState<OrganizationValues>(initialOrganization);
   const [individualTerms, setIndividualTerms] = useState(false);
   const [individualPrivacy, setIndividualPrivacy] = useState(false);
-  const [marketplaceTermsAccepted, setMarketplaceTermsAccepted] = useState(false);
-  const [marketplaceConsent, setMarketplaceConsent] = useState(false);
+  const [individualMarketplaceTermsAccepted, setIndividualMarketplaceTermsAccepted] = useState(false);
+  const [individualMarketplaceParticipationAccepted, setIndividualMarketplaceParticipationAccepted] = useState(false);
+  const [organizationMarketplaceTermsAccepted, setOrganizationMarketplaceTermsAccepted] = useState(false);
+  const [organizationMarketplaceParticipationAccepted, setOrganizationMarketplaceParticipationAccepted] = useState(false);
   const [authority, setAuthority] = useState(false);
   const [organizationPrivacy, setOrganizationPrivacy] = useState(false);
 
@@ -206,7 +208,7 @@ export function MarketplaceRegistrationForm() {
   async function submitIndividual(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     setError("");
-    if (!individualTerms || !individualPrivacy || !marketplaceTermsAccepted || !marketplaceConsent) {
+    if (!individualTerms || !individualPrivacy || !individualMarketplaceTermsAccepted || !individualMarketplaceParticipationAccepted) {
       setError("Accept the AssetPass and Marketplace terms, acknowledge the privacy notice and confirm Marketplace participation.");
       return;
     }
@@ -245,7 +247,7 @@ export function MarketplaceRegistrationForm() {
   async function submitOrganization(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     setError("");
-    if (!authority || !organizationPrivacy || !marketplaceTermsAccepted || !marketplaceConsent) {
+    if (!authority || !organizationPrivacy || !organizationMarketplaceTermsAccepted || !organizationMarketplaceParticipationAccepted) {
       setError("Confirm your authority, acknowledge the privacy notice, accept Marketplace terms and explicitly request Marketplace participation.");
       return;
     }
@@ -361,8 +363,8 @@ export function MarketplaceRegistrationForm() {
           <div className="space-y-3 rounded-2xl bg-[var(--surface)] p-4 text-sm leading-6 text-[var(--ink)]">
             <label className="flex items-start gap-3"><input type="checkbox" checked={individualTerms} onChange={(e) => setIndividualTerms(e.target.checked)} className="mt-1 h-4 w-4"/><span>I accept the <Link href="/terms" className="font-semibold text-[var(--teal-dark)] underline">AssetPass terms of service</Link>.</span></label>
             <label className="flex items-start gap-3"><input type="checkbox" checked={individualPrivacy} onChange={(e) => setIndividualPrivacy(e.target.checked)} className="mt-1 h-4 w-4"/><span>I acknowledge the <Link href="/privacy" className="font-semibold text-[var(--teal-dark)] underline">AssetPass privacy notice</Link>.</span></label>
-            <label className="flex items-start gap-3"><input type="checkbox" checked={marketplaceTermsAccepted} onChange={(e) => setMarketplaceTermsAccepted(e.target.checked)} className="mt-1 h-4 w-4"/><span>I accept the <Link href="/terms" className="font-semibold text-[var(--teal-dark)] underline">AssetPass Marketplace terms of service</Link>.</span></label>
-            <label className="flex items-start gap-3"><input type="checkbox" checked={marketplaceConsent} onChange={(e) => setMarketplaceConsent(e.target.checked)} className="mt-1 h-4 w-4"/><span>I explicitly choose to participate in AssetPass Marketplace. I understand this does not activate App access or authorise me to represent an organisation, list an asset, or prove ownership or custody.</span></label>
+            <label className="flex items-start gap-3"><input type="checkbox" checked={individualMarketplaceTermsAccepted} onChange={(e) => setIndividualMarketplaceTermsAccepted(e.target.checked)} className="mt-1 h-4 w-4"/><span>I accept the <Link href="/terms" className="font-semibold text-[var(--teal-dark)] underline">AssetPass Marketplace terms of service</Link>.</span></label>
+            <label className="flex items-start gap-3"><input type="checkbox" checked={individualMarketplaceParticipationAccepted} onChange={(e) => setIndividualMarketplaceParticipationAccepted(e.target.checked)} className="mt-1 h-4 w-4"/><span>I explicitly choose to participate in AssetPass Marketplace. I understand this does not activate App access or authorise me to represent an organisation, list an asset, or prove ownership or custody.</span></label>
           </div>
           {error && <p role="alert" className="rounded-xl border border-rose-200 bg-rose-50 p-3 text-sm text-rose-700">{error}</p>}
           <button type="submit" disabled={busy} className="flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-[var(--teal)] px-5 text-sm font-bold text-white hover:bg-[var(--teal-dark)] disabled:opacity-60">{busy ? "Submitting…" : "Create Marketplace account"} <ArrowRight size={16}/></button>
@@ -423,8 +425,8 @@ export function MarketplaceRegistrationForm() {
               <div className="space-y-3 rounded-2xl bg-[var(--surface)] p-4 text-sm leading-6 text-[var(--ink)]">
                 <label className="flex items-start gap-3"><input type="checkbox" checked={authority} onChange={(e) => setAuthority(e.target.checked)} className="mt-1 h-4 w-4"/><span>I confirm that I am authorised to submit this application on behalf of the organisation and that the information provided is accurate.</span></label>
                 <label className="flex items-start gap-3"><input type="checkbox" checked={organizationPrivacy} onChange={(e) => setOrganizationPrivacy(e.target.checked)} className="mt-1 h-4 w-4"/><span>I acknowledge the <Link href="/privacy" className="font-semibold text-[var(--teal-dark)] underline">AssetPass privacy notice</Link> for this application and representative details.</span></label>
-                <label className="flex items-start gap-3"><input type="checkbox" checked={marketplaceTermsAccepted} onChange={(e) => setMarketplaceTermsAccepted(e.target.checked)} className="mt-1 h-4 w-4"/><span>I accept the <Link href="/terms" className="font-semibold text-[var(--teal-dark)] underline">AssetPass Marketplace terms of service</Link> on behalf of the organisation.</span></label>
-                <label className="flex items-start gap-3"><input type="checkbox" checked={marketplaceConsent} onChange={(e) => setMarketplaceConsent(e.target.checked)} className="mt-1 h-4 w-4"/><span>I explicitly request Marketplace participation for this organisation. I understand this does not activate AssetPass App access or grant any individual the authority to list, sell, own or take custody of assets.</span></label>
+                <label className="flex items-start gap-3"><input type="checkbox" checked={organizationMarketplaceTermsAccepted} onChange={(e) => setOrganizationMarketplaceTermsAccepted(e.target.checked)} className="mt-1 h-4 w-4"/><span>I accept the <Link href="/terms" className="font-semibold text-[var(--teal-dark)] underline">AssetPass Marketplace terms of service</Link> on behalf of the organisation.</span></label>
+                <label className="flex items-start gap-3"><input type="checkbox" checked={organizationMarketplaceParticipationAccepted} onChange={(e) => setOrganizationMarketplaceParticipationAccepted(e.target.checked)} className="mt-1 h-4 w-4"/><span>I explicitly request Marketplace participation for this organisation. I understand this does not activate AssetPass App access or grant any individual the authority to list, sell, own or take custody of assets.</span></label>
               </div>
               <p className="muted text-xs leading-5">The representative email and official organisation email are recorded separately. The representative must later create or use an approved central AssetPass identity with the same representative email to accept the organisation claim invitation.</p>
               <div className="flex gap-3"><button type="button" onClick={() => setStep(2)} className="min-h-11 rounded-xl border border-[var(--line)] px-5 text-sm font-semibold text-[var(--navy)]">Back</button><button type="submit" disabled={busy} className="flex min-h-11 flex-1 items-center justify-center gap-2 rounded-xl bg-[var(--teal)] text-sm font-bold text-white disabled:opacity-60">{busy ? "Submitting…" : "Submit organisation application"} <ArrowRight size={15}/></button></div>
