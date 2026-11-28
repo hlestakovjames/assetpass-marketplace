@@ -9,6 +9,7 @@ type Organization = {
   category: string;
   status: string;
   permissions: string[];
+  roles?: Array<{ key: string; name: string }>;
 };
 type Member = { id: string; status: string; user: { id: string; fullName: string; email: string; status: string } | null };
 type AuthorityBasis = "organization_owner_approval" | "organization_admin_approval" | "documented_delegation" | "legal_representative_verification";
@@ -53,8 +54,17 @@ function OrganizationCard({ organization }: { organization: Organization }) {
   const [busy, setBusy] = useState(false);
   const [acknowledged, setAcknowledged] = useState(false);
   const [memberId, setMemberId] = useState("");
+  const roleKeys = organization.roles?.map((role) => role.key) ?? [];
+  const authorityOptions: AuthorityBasis[] = [
+    ...(roleKeys.includes("organization_owner") ? ["organization_owner_approval" as const] : []),
+    ...(roleKeys.includes("organization_admin") ? ["organization_admin_approval" as const] : []),
+    "documented_delegation",
+    "legal_representative_verification",
+  ];
   const [basis, setBasis] = useState<AuthorityBasis>(
-    organization.permissions.includes("organization.marketplace.manage") ? "documented_delegation" : "organization_owner_approval",
+    roleKeys.includes("organization_owner") ? "organization_owner_approval"
+      : roleKeys.includes("organization_admin") ? "organization_admin_approval"
+      : "documented_delegation",
   );
   const [reference, setReference] = useState("");
   const [error, setError] = useState("");
@@ -165,7 +175,7 @@ function OrganizationCard({ organization }: { organization: Organization }) {
             <p className="muted mt-1 text-xs">Only approved, active organisation members may receive explicit representation authority.</p>
             <form onSubmit={(event) => void grant(event)} className="mt-3 grid gap-2 sm:grid-cols-2">
               <select required value={memberId} onChange={(event) => setMemberId(event.target.value)} className="min-h-10 rounded-lg border border-[var(--line)] bg-white px-3 text-sm"><option value="">Select active member</option>{members.filter((m) => m.status === "active" && m.user?.status === "active").map((m) => m.user && <option key={m.user.id} value={m.user.id}>{m.user.fullName} · {m.user.email}</option>)}</select>
-              <select value={basis} onChange={(event) => setBasis(event.target.value as AuthorityBasis)} className="min-h-10 rounded-lg border border-[var(--line)] bg-white px-3 text-sm">{Object.entries(labels).map(([key, label]) => <option key={key} value={key}>{label}</option>)}</select>
+              <select value={basis} onChange={(event) => setBasis(event.target.value as AuthorityBasis)} className="min-h-10 rounded-lg border border-[var(--line)] bg-white px-3 text-sm">{authorityOptions.map((key) => <option key={key} value={key}>{labels[key]}</option>)}</select>
               {(basis === "documented_delegation" || basis === "legal_representative_verification") && <input required value={reference} onChange={(event) => setReference(event.target.value)} maxLength={2000} placeholder="Authority / evidence reference" className="min-h-10 rounded-lg border border-[var(--line)] px-3 text-sm sm:col-span-2"/>}
               <button type="submit" disabled={busy || !memberId || ((basis === "documented_delegation" || basis === "legal_representative_verification") && !reference.trim())} className="min-h-10 rounded-lg bg-[var(--navy)] px-4 text-sm font-bold text-white disabled:opacity-50">Grant representative authority</button>
             </form>
