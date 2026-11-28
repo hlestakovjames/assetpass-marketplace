@@ -314,6 +314,7 @@ export function MarketplaceRegistrationForm() {
         <p className="eyebrow mt-6">Registration received</p>
         <h1 className="mt-2 text-2xl font-extrabold text-[var(--navy)]">{mode === "individual" ? "Your Marketplace account application" : "Your organisation application"}</h1>
         <p className="muted mt-3 text-sm leading-7">{success}</p>
+        {mode === "individual" && <p className="muted mt-3 text-sm leading-6">If you already have an AssetPass identity, sign in instead. A duplicate registration will not create another identity or automatically enable Marketplace; you can explicitly opt in from your Marketplace account settings.</p>}
         {mode === "organization" && (
           <div className="mt-5 rounded-2xl bg-[var(--surface)] p-4 text-sm leading-6 text-[var(--ink)]">
             {applicationId && <p className="font-semibold">Application reference: {applicationId}</p>}
