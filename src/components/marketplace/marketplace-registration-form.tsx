@@ -319,7 +319,11 @@ export function MarketplaceRegistrationForm() {
           </div>
         )}
         <div className="mt-7 flex flex-wrap gap-3">
-          <Link href="/account/sign-in" className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-[var(--teal)] px-5 text-sm font-bold text-white">Go to sign in <ArrowRight size={15}/></Link>
+          {mode === "organization" ? (
+            <Link href="/account/organization-application" className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-[var(--teal)] px-5 text-sm font-bold text-white">View application status <ArrowRight size={15}/></Link>
+          ) : (
+            <span className="inline-flex min-h-11 items-center rounded-xl bg-[var(--surface)] px-5 text-sm font-semibold text-[var(--navy)]">Sign-in becomes available after internal review</span>
+          )}
           <Link href="/" className="inline-flex min-h-11 items-center rounded-xl border border-[var(--line)] px-5 text-sm font-semibold text-[var(--navy)]">Continue exploring</Link>
         </div>
       </section>
