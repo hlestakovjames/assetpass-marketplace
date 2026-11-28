@@ -101,7 +101,7 @@ function OrganizationCard({ organization }: { organization: Organization }) {
     try {
       await request(`/organizations/${organization.id}/application-entitlements/marketplace/opt-in`, {
         method: "POST", headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ acknowledgementAccepted: true, consentVersion: data.consentVersion, sourceApplication: "marketplace" }),
+        body: JSON.stringify({ acknowledgementAccepted: true, consentVersion: data.consentVersion }),
       });
       setAcknowledged(false); await refresh(); setNotice("Organisation Marketplace participation is active.");
     } catch (cause) { setError(cause instanceof Error ? cause.message : "Unable to enable Marketplace participation."); }
@@ -115,7 +115,7 @@ function OrganizationCard({ organization }: { organization: Organization }) {
     setBusy(true); setError(""); setNotice("");
     try {
       await request(`/organizations/${organization.id}/application-entitlements/marketplace/revoke`, {
-        method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ reason: reason.trim(), sourceApplication: "marketplace" }),
+        method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ reason: reason.trim() }),
       });
       await refresh(); setNotice("Marketplace participation and active representative grants were revoked.");
     } catch (cause) { setError(cause instanceof Error ? cause.message : "Unable to turn off Marketplace participation."); }
