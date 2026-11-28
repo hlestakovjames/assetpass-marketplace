@@ -55,7 +55,9 @@ export function OrganizationApplicationStatus() {
     }
   }, []);
 
-  useEffect(() => { void load(); }, [load]);
+  useEffect(() => {
+    void Promise.resolve().then(() => load());
+  }, [load]);
 
   return (
     <section className="rounded-3xl border border-[var(--line)] bg-white p-7 shadow-sm sm:p-9">
