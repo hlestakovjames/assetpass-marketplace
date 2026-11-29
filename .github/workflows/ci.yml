@@ -1,0 +1,39 @@
+name: Marketplace CI
+
+on:
+  push:
+    branches:
+      - main
+      - development/architecture-alignment
+      - 'feat/**'
+      - 'integration/**'
+  pull_request:
+    branches:
+      - main
+      - development/architecture-alignment
+
+permissions:
+  contents: read
+
+concurrency:
+  group: marketplace-ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  typecheck-lint-build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+      - name: Install dependencies
+        run: npm install --no-audit --no-fund
+      - name: Typecheck
+        run: npm run typecheck
+      - name: Lint
+        run: npm run lint
+      - name: Build
+        run: npm run build
+      - name: Verify Marketplace BFF proxy security and session forwarding
+        run: npm run test:proxy

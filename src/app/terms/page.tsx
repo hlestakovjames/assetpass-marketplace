@@ -3,7 +3,7 @@ import { InfoPage } from "@/components/marketplace/info-page";
 
 export const metadata: Metadata = {
   title: "Terms | AssetPass Marketplace",
-  description: "Current use guidance and draft terms status for AssetPass Marketplace.",
+  description: "Interim account and participation conditions for AssetPass Marketplace.",
 };
 
 export default function TermsPage() {
@@ -11,16 +11,16 @@ export default function TermsPage() {
     <InfoPage
       eyebrow="Terms of use"
       title="Using AssetPass Marketplace."
-      intro="These notes explain the intended boundaries of the current Marketplace preview. They are not a final legal agreement or a substitute for approved platform terms."
+      intro="These interim conditions describe the current AssetPass Marketplace account and participation experience. They are not the final legally reviewed terms for future live transactions."
       sections={[
-        { title: "Current preview status", body: <p>This website is a frontend foundation. Some pages and forms demonstrate intended user journeys, while listings and provider information may be illustrative. No account is created and no enquiry, offer, payment or transaction is submitted through the preview.</p> },
-        { title: "Use information responsibly", body: <p>Do not treat sample content as a live offer, verified inventory, professional endorsement, confirmed availability or guarantee. Independently assess information and obtain appropriate professional advice before making a real-world decision.</p> },
-        { title: "Listings and authority", body: <p>In the intended Marketplace model, a listing is an offer to transact and is not the canonical asset record. A person should list or sell an asset only where they are the current legal owner or hold explicit, valid authority to do so. Custody, possession, organisational membership or account access alone does not establish sale authority.</p> },
-        { title: "Transactions and transfers", body: <p>A listing or accepted offer does not itself transfer legal ownership or custody. Payment status is not proof that an asset has been transferred. Any future transaction workflow must follow the applicable agreements, verification, payment, fulfilment and authoritative AssetPass domain processes.</p> },
-        { title: "Prohibited misuse", body: <p>Do not attempt to misrepresent identity or authority, submit misleading listings, misuse another person&apos;s information, interfere with platform security, or use the service for unlawful activity. Detailed enforcement rules and remedies will be set out in the approved terms before live transactional services launch.</p> },
-        { title: "Final terms", body: <p>Formal terms, governing law, liability provisions, dispute handling, user responsibilities and service-specific conditions require legal and product approval before the Marketplace launches live services. This page is a clearly labelled interim explanation, not that final instrument.</p> },
+        { title: "Accounts and application access", body: <p>Individual Marketplace registration creates a central AssetPass identity and requests Marketplace access only. New accounts remain pending internal Platform Administration review; email verification is optional and does not replace approval. AssetPass App access is separate and is not activated by Marketplace registration. Organisation applications are reviewed separately and do not create a personal account for the named representative.</p> },
+        { title: "Organisation applications and authority", body: <p>A person submitting an organisation application confirms that they are authorised to do so. Organisation membership, employment, possession, custody or general account access does not automatically authorise a person to list or sell an asset. After organisation approval, the named representative must claim the organisation through an approved central AssetPass identity. Asset-level actions require their own valid authority checks.</p> },
+        { title: "Public discovery and illustrative content", body: <p>Public discovery may be available without signing in. Some listings, provider information and examples may be illustrative or incomplete. Do not treat sample content as a live offer, verified inventory, professional endorsement, confirmed availability or guarantee.</p> },
+        { title: "Listings and transactions", body: <p>A listing is not the canonical asset record and does not itself prove ownership. A person should list or sell an asset only where they are the current legal owner or hold explicit, valid authority. A listing or accepted offer does not itself transfer legal ownership or custody. Payment status is not proof that an asset has been transferred. Live offers, payments and transaction workflows remain subject to separate release and legal approval.</p> },
+        { title: "Prohibited misuse", body: <p>Do not misrepresent identity or authority, submit misleading listings, misuse another person&apos;s information, interfere with platform security, or use the service for unlawful activity. Detailed enforcement rules and remedies will be set out in the final approved terms before live transactional services launch.</p> },
+        { title: "Interim status and final terms", body: <p>By registering, you acknowledge these current interim participation conditions. The current AssetPass account terms are version 2026-11-28; the Marketplace participation conditions are version 2026-11-28.v1. Formal terms, governing law, liability provisions, dispute handling, user responsibilities and service-specific conditions require legal and product approval before live transactional services launch. This page is an interim notice, not that final instrument.</p> },
       ]}
-      notice="Draft / preview notice: these statements are informational product guidance only. Final legally reviewed Terms of Use have not yet been published."
+      notice="Interim terms notice: these conditions describe current early-access account and participation boundaries. Final legally reviewed terms and service-specific conditions are still required before live transactions."
       actionLabel="Read trust guidance"
       actionHref="/trust"
     />

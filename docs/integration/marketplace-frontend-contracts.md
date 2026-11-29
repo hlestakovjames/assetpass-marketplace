@@ -1,6 +1,6 @@
 # Marketplace frontend integration preparation
 
-**Status:** preparation only — no integration is authorized or implemented by this document.
+**Status:** Phase 1 shared-authentication integration is authorized and in progress; Marketplace domain/data integration remains preparation only.
 
 This document defines the proposed boundary between the standalone AssetPass Marketplace frontend and the wider AssetPass platform. It is a contract proposal for review with the owning backend/domain teams. It does not assert that any endpoint, schema, permission, event, or service currently exists.
 
@@ -9,7 +9,7 @@ This document defines the proposed boundary between the standalone AssetPass Mar
 In scope:
 - frontend/backend responsibility boundaries;
 - public and protected route expectations;
-- identity and organisation participation context;
+- shared identity, authentication/session integration and organisation participation context;
 - authorization and delegated seller authority;
 - listing, enquiry, offer, transaction, payment, agreement, fulfilment and transfer boundaries;
 - public-data and media exposure rules;
@@ -17,8 +17,7 @@ In scope:
 - proposed integration sequence and acceptance checks.
 
 Out of scope:
-- API calls, endpoint implementation or backend changes;
-- shared authentication/session wiring;
+- Marketplace domain API implementation or backend changes beyond the approved Phase 1 shared-authentication boundary;
 - database access or schema migrations;
 - live listing creation, verification, moderation or publication;
 - enquiries, offers, transactions or payment processing;
@@ -61,6 +60,22 @@ Public pages must not require an account merely to discover available content.
 Authentication may be required for actions such as submitting an enquiry, making an offer, managing a listing, or viewing private transaction information. The exact action-to-permission matrix must be agreed with backend and governance owners before wiring controls.
 
 An authenticated person does not need to activate a separate Individual Workspace merely to participate in permitted Marketplace actions. Workspace navigation is not an authorization grant.
+
+
+### Phase 1 — shared authentication integration
+
+The Marketplace sign-in experience must authenticate against the same AssetPass backend identity service used by the authenticated App. It must not create a separate Marketplace user table, password store or independent credential system.
+
+- Public Marketplace discovery remains available without signing in.
+- Protected participant actions require a valid authenticated session and the relevant Marketplace entitlement/permission.
+- Marketplace sign-in uses the shared backend login, CSRF bootstrap, refresh, logout and current-identity contracts.
+- Marketplace registration links to the canonical AssetPass App registration journey. Do not maintain a reduced duplicate registration form in Marketplace.
+- The Marketplace Next.js server exposes a same-origin BFF proxy for the approved `/api/v1/*` backend contract. The BFF validates the exact public origin and forwards it to the backend trusted-origin guard.
+- Refresh cookies remain host-only, HttpOnly, Secure in production, SameSite=Lax and scoped to the auth path. The App and Marketplace have independent session families for the same central identity; this does not claim cross-application single sign-on.
+- Access tokens remain in memory. Refresh tokens are never written to browser storage.
+- Password recovery and signed-in password change use the shared backend account-security service and cannot bypass account approval/status.
+
+The detailed BFF, cookie, CSRF, session and environment contract is maintained in the [Shared Browser Authentication Architecture](https://github.com/hlestakovjames/assetpass-docs/blob/development/architecture-alignment/identity/shared-browser-authentication-architecture.md).
 
 ### Organisation context
 
@@ -175,7 +190,7 @@ Integration is a separate future authorization and should proceed in reviewed in
 1. **Contract alignment:** backend/domain owners approve resource contracts, ownership, error format, versioning and data allowlists.
 2. **Environment and security design:** confirm development API origins, CORS, secrets handling, session mechanism, cookie/token policy and route protection. Do not commit secrets.
 3. **Public read-only discovery:** connect published listing/category/service/provider projections; preserve public access and remove/clearly isolate demo fixtures.
-4. **Identity context:** integrate the approved shared authentication/session client and actor context; no parallel Marketplace auth system.
+4. **Identity context:** Phase 1 shared authentication/session client is now integrated on the Marketplace development branch through the same-origin BFF; complete live browser/session validation, then integrate action-specific actor and organization authority only after its policy is approved.
 5. **Organisation authority:** integrate organisation context and action-specific delegated authority outcomes.
 6. **Listing management:** add authorized listing commands with server-side validation, audit and publication safeguards.
 7. **Enquiries and offers:** implement participant-scoped commands and state transitions.
@@ -215,7 +230,7 @@ Acceptance checks for the future integration:
 
 The following require explicit agreement from the relevant platform owners:
 - canonical API base URL(s), endpoint paths and versioning;
-- shared authentication/session client and sign-in/sign-out behavior;
+- action-specific actor, organization representation and delegated-authority response contracts (the shared Phase 1 authentication/session client and sign-in/sign-out code are already integrated; live validation remains outstanding);
 - actor, organisation and delegated-authority response contracts;
 - exact permission matrix for listing, enquiry, offer and transaction actions;
 - public listing field/media allowlist and location precision;
@@ -226,32 +241,27 @@ The following require explicit agreement from the relevant platform owners:
 - evidence storage, access, audit and retention policy;
 - legal/compliance approval for any escrow, custody of funds or regulated settlement service.
 
-**Implementation gate:** until these decisions are approved and a separate integration task is authorized, the Marketplace remains a frontend-only experience with demonstration content. This document is preparation, not a claim of completed integration.
+**Implementation gate:** Phase 1 shared authentication is implemented on `development/architecture-alignment` by Marketplace PR [#15](https://github.com/hlestakovjames/assetpass-marketplace/pull/15), using the backend identity contract through the same-origin BFF. The Vercel preview build for merge commit `d63e42470a93feb87d8651c2f3400a272841cfda` passed. The App and Marketplace integration branches remain separate from production `main`; this is not a production deployment or proof of live browser login. Live verification requires the exact Vercel `ASSET_PASS_BACKEND_ORIGIN`, `ASSET_PASS_PUBLIC_ORIGIN` and `NEXT_PUBLIC_ASSETPASS_APP_ORIGIN` values, plus backend `TRUSTED_ORIGINS` containing both exact App and Marketplace origins. The backend uses a trusted request Origin for password-reset email return links; otherwise it falls back to canonical `APP_ORIGIN`. Email delivery, cookie/CSRF behavior, refresh rotation, logout, password recovery and approval gating must be verified from both browser origins before Milestone 1. Marketplace listing, transaction, payment, agreement, fulfilment, organization representation and canonical asset integrations remain separate future work.
 
 
-## 11. Current frontend route and content status
+## 11. Phase 1 shared authentication integration status
 
-The standalone frontend currently includes these route groups. This inventory describes the UI surface only; it does not imply that the corresponding backend capability or protected workflow is implemented.
+Marketplace PR [#15](https://github.com/hlestakovjames/assetpass-marketplace/pull/15) merged into `development/architecture-alignment` at `d63e42470a93feb87d8651c2f3400a272841cfda`. The corresponding Vercel preview build passed. The App integration PR [#26](https://github.com/hlestakovjames/assetpass-app/pull/26) also merged into its development integration branch and its Vercel preview build passed. Backend password recovery and DBR-06 membership history are integrated on backend development; GitHub Actions passed 179 unit tests, 35 HTTP E2E tests and PostgreSQL migration/guard validation. The backend Vercel check is currently blocked by the account's build-rate-limit restriction.
 
-| Route group | Routes | Current behavior / status |
-|---|---|---|
-| Public discovery | `/`, `/search`, `/categories`, `/categories/[slug]`, `/listings/[id]` | Public discovery experience; listing content is illustrative until connected to approved Marketplace read contracts |
-| Services and providers | `/services`, `/services/[slug]`, `/providers`, `/providers/[slug]` | Discovery UI and demonstration content; no live provider verification or service booking |
-| Participation | `/participate`, `/participate/individuals`, `/participate/organisations`, `/participate/getting-started` | Explains intended participant pathways; no live onboarding or organisation-authority checks |
-| Trust guidance | `/trust`, `/trust/listing-statuses`, `/trust/reporting`, `/trust/seller-authority` | Informational guidance; reporting and moderation submissions are not connected |
-| Account entry | `/account/sign-in`, `/account/register` | Frontend-only form previews; they do not authenticate, create accounts, send credentials, persist submitted details or connect to shared AssetPass identity |
-| Marketplace information | `/about`, `/help`, `/terms`, `/privacy` | Informational pages describing the product, current preview and intended safeguards |
+### Shared identity behavior
 
-### Account entry constraints
+- Marketplace `/account/sign-in`, `/account/forgot-password`, `/reset-password`, `/account` and `/account/security` use the central AssetPass backend through the same-origin `/api/v1/*` BFF.
+- Access tokens remain in memory; refresh credentials use host-only HttpOnly cookies and CSRF protection. The App and Marketplace do not share browser cookies across origins; each has its own same-origin BFF session for the same central identity.
+- Marketplace registration redirects to the canonical App registration journey. Marketplace does not maintain a duplicate registration system.
+- The backend's existing eligibility rules apply equally to both origins: internal account approval is required; email verification remains non-blocking for early launch.
+- Password-reset email return links use the request Origin only when it exactly matches backend `TRUSTED_ORIGINS`; otherwise the backend uses canonical `APP_ORIGIN`.
+- Login does not establish Marketplace participant entitlement, seller authority, buyer authority or organization representation. Those are separate policy and authorization decisions.
 
-The sign-in and registration pages exist to complete the navigation and demonstrate the proposed user experience. Their forms are not an authentication implementation. A submit action displays a preview notice; no credential or registration payload is transmitted or stored. Do not configure them as production sign-in or onboarding until the shared identity/authentication contract, account lifecycle, verification, authorization and session behavior have been approved and separately implemented.
+### Deployment configuration and acceptance still pending
 
-### Terms and privacy content status
+- Marketplace Vercel: `ASSET_PASS_BACKEND_ORIGIN`, `ASSET_PASS_PUBLIC_ORIGIN`, `NEXT_PUBLIC_ASSETPASS_APP_ORIGIN`.
+- App Vercel: `ASSET_PASS_BACKEND_ORIGIN`, `ASSET_PASS_PUBLIC_ORIGIN`.
+- Backend Vercel: `APP_ORIGIN` should be the canonical App origin; `TRUSTED_ORIGINS` must contain the exact App and Marketplace origins. Production origins must be HTTPS. Never hardcode the not-yet-selected custom domain.
+- Run browser-level login, session restoration, refresh rotation, logout/logout-all, CSRF rejection, forgot/reset password email delivery and account approval gating from both origins. Verify the reset link returns to the origin that requested it.
 
-The About and Help Centre pages are product guidance for the current preview. The Terms page is an interim explanation of intended use and domain boundaries, not a binding or legally reviewed Terms of Use. The Privacy page is an interim transparency statement, not a final privacy notice. Before live account creation or personal-data processing begins, the responsible data controller, contact details, purposes and lawful bases, data categories, recipients/processors, retention periods, user-rights procedures, security disclosures and applicable legal terms must be confirmed and reviewed by the appropriate legal/privacy owners. Do not interpret the current pages as evidence that those operational or legal arrangements are already in place.
-
-### Frontend quality and implementation notes
-
-The Marketplace uses the Next.js App Router, React, TypeScript and Tailwind CSS. ESLint is configured with the ESLint 9 flat-config format and the Next.js Core Web Vitals/TypeScript presets. Turbopack's root is explicitly scoped to the Marketplace project to avoid treating a parent-directory lockfile as the application root. These are frontend tooling settings only and do not change the integration boundary.
-
-**Status rule:** all route groups above remain frontend-only until their relevant contracts are approved, implementation is separately authorized, and the owning domains provide working services. The existence of a route, button, form or page is not evidence that an API, account, transaction, report or legal process is operational.
+The code is integrated only on development branches at this stage. No production environment variables, migrations or deployments have been changed.
