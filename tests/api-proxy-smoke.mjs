@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { spawn } from "node:child_process";
-import { createServer } from "node:http";
+import { createServer, request as httpRequest } from "node:http";
 
 const appPort = 3102;
 const upstreamPort = 3103;
@@ -97,10 +97,21 @@ try {
   });
   assert.equal(badOrigin.status, 403, "Untrusted Origin must be rejected before proxying.");
 
-  const badHost = await fetch(`${origin}/api/v1/health/ready`, {
-    headers: { host: "attacker.example" },
+  const badHostStatus = await new Promise((resolve, reject) => {
+    const request = httpRequest({
+      hostname: "127.0.0.1",
+      port: appPort,
+      path: "/api/v1/health/ready",
+      method: "GET",
+      headers: { host: "attacker.example" },
+    }, (response) => {
+      response.resume();
+      response.once("end", () => resolve(response.statusCode));
+    });
+    request.once("error", reject);
+    request.end();
   });
-  assert.equal(badHost.status, 403, "A mismatched Host must be rejected before proxying.");
+  assert.equal(badHostStatus, 403, "A raw request with a mismatched Host must be rejected before proxying.");
 
   const tooLarge = await fetch(`${origin}/api/v1/auth/refresh`, {
     method: "POST",
