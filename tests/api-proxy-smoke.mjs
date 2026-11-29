@@ -28,7 +28,7 @@ const upstream = createServer(async (request, response) => {
 
 let app;
 let output = "";
-const origin = `http://localhost:${appPort}`;
+const origin = `http://127.0.0.1:${appPort}`;
 
 async function waitForApp() {
   const deadline = Date.now() + 90_000;
