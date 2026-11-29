@@ -57,6 +57,7 @@ try {
       ASSET_PASS_BACKEND_ORIGIN: `http://127.0.0.1:${upstreamPort}`,
     },
     stdio: ["ignore", "pipe", "pipe"],
+    detached: process.platform !== "win32",
   });
   app.stdout.on("data", (chunk) => { output += chunk.toString(); });
   app.stderr.on("data", (chunk) => { output += chunk.toString(); });
@@ -126,11 +127,17 @@ try {
   console.log("PASS: oversized request bodies are rejected before forwarding.");
 } finally {
   if (app && app.exitCode === null) {
-    app.kill("SIGTERM");
+    if (process.platform === "win32") app.kill("SIGTERM");
+    else {
+      try { process.kill(-app.pid, "SIGTERM"); } catch {}
+    }
     await new Promise((resolve) => {
       app.once("exit", resolve);
-      setTimeout(resolve, 5_000).unref();
+      setTimeout(resolve, 5_000);
     });
   }
-  await new Promise((resolve) => upstream.close(resolve));
+  await new Promise((resolve) => {
+    upstream.close(resolve);
+    upstream.closeAllConnections();
+  });
 }
