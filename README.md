@@ -31,6 +31,8 @@ npm run lint
 npm run build
 ```
 
+The Marketplace CI also runs `npm run test:proxy`, which starts the Next.js BFF and a disposable mock backend to verify same-origin proxy forwarding, CSRF/header preservation, independent refresh and CSRF cookies, rejection of untrusted Origin/Host values, and the one-megabyte request-body limit. This is a BFF contract/security smoke test; it does not replace the final browser journey against the deployed shared backend.
+
 ## Routes in this phase
 
 - Marketplace homepage, search, category directory/details and listing details.
