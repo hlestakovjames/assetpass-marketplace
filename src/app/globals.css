@@ -29,3 +29,12 @@ button, input { font: inherit; }
 .section-title { color: var(--navy); font-size: clamp(27px, 3vw, 38px); line-height: 1.12; letter-spacing: -.04em; font-weight: 750; }
 .muted { color: var(--muted); }
 .soft-shadow { box-shadow: 0 18px 50px rgba(10, 27, 45, .09); }
+
+/* Keep labels legible on solid primary actions across the Marketplace. */
+a[class*="bg-[var(--navy)]"],
+button[class*="bg-[var(--navy)]"],
+a[class*="bg-[var(--teal)]"],
+button[class*="bg-[var(--teal)]"] {
+  color: #fff !important;
+  -webkit-text-fill-color: #fff !important;
+}
