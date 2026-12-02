@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowUpRight, Armchair, BadgeCheck, Building2, CarFront, Factory, Laptop, MapPin, Package, ShieldCheck } from "lucide-react";
+import { ArrowUpRight, Armchair, Building2, CarFront, Factory, Laptop, MapPin, Package, ShieldCheck } from "lucide-react";
 import type { Listing } from "@/data/marketplace";
 
 const artwork: Record<string, string> = {
