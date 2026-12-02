@@ -265,3 +265,30 @@ Marketplace PR [#15](https://github.com/hlestakovjames/assetpass-marketplace/pul
 - Run browser-level login, session restoration, refresh rotation, logout/logout-all, CSRF rejection, forgot/reset password email delivery and account approval gating from both origins. Verify the reset link returns to the origin that requested it.
 
 The code is integrated only on development branches at this stage. No production environment variables, migrations or deployments have been changed.
+
+## 12. Public Marketplace commerce experience
+
+The public Marketplace should use familiar asset-commerce discovery patterns while preserving AssetPass domain safeguards. This is a presentation and usability direction; it does not authorize listing, transaction, payment or transfer backend work.
+
+### Experience principles
+
+- Keep a prominent, accessible asset search in the global Marketplace header, with a compact category/navigation row directly below it.
+- Make the home page catalogue-led: category discovery, featured asset previews and clear routes into the catalogue should take priority over generic corporate messaging.
+- Present results in scan-friendly asset cards with category, public location, price/acquisition terms and condition where those fields are approved for public display.
+- Provide category, location, condition and sort controls on the search experience. Until the Marketplace search API is approved and integrated, these controls operate only on the explicitly labelled local demonstration dataset.
+- Give each listing a focused detail page with imagery/visual presentation, category, location, indicative terms, condition and clear verification context.
+- Keep services and provider discovery available as supporting Marketplace capabilities, but visually subordinate them to asset discovery on the public home page.
+- Keep all key navigation, search and filtering usable on narrow mobile screens and with keyboard navigation.
+
+### Trust and content constraints
+
+- Never represent illustrative records, seller identities, conditions, prices, locations or availability as live or verified facts.
+- Retain visible demonstration-data disclosures until public listing projections are connected to the authoritative Marketplace domain.
+- Do not invent ratings, stock counts, seller verification badges, discounts, shipping promises or checkout availability.
+- A listing is not proof of legal ownership, custody, seller authority or a completed transfer.
+- Do not enable enquiry, offer, cart, checkout, payment or transfer controls until their action-specific authorization and owning-domain contracts are approved and implemented.
+- The visual language may resemble a professional shopping marketplace, but the commercial journey must remain appropriate for high-value and organization-owned assets, including inspection, approval, negotiation or formal transfer where required.
+
+### Current frontend implementation boundary
+
+The commerce-first header, public homepage, category directory/detail pages, search/filter presentation, asset listing cards and detail-page presentation are frontend experience improvements. The current local data remains demonstration-only. No Marketplace backend, database schema, live inventory, seller-verification, payment, transaction or Asset-domain transfer capability is created by this UI work.
