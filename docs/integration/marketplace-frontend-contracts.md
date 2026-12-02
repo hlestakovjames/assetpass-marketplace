@@ -1,8 +1,8 @@
 # Marketplace frontend integration preparation
 
-**Status:** Phase 1 shared-authentication integration is authorized and in progress; Marketplace domain/data integration remains preparation only.
+**Status:** Phase 1 shared authentication is integrated in the Marketplace codebase; the read-only backend location-reference integration is implemented and merged. Live Marketplace listing/domain integration remains preparation only.
 
-This document defines the proposed boundary between the standalone AssetPass Marketplace frontend and the wider AssetPass platform. It is a contract proposal for review with the owning backend/domain teams. It does not assert that any endpoint, schema, permission, event, or service currently exists.
+This document defines the boundary between the standalone AssetPass Marketplace frontend and the wider AssetPass platform. Proposed Marketplace-domain contracts remain proposals for review with the owning backend/domain teams. Existing shared-platform contracts are identified explicitly where already implemented; in particular, the read-only Locations endpoints documented in Section 12 are existing backend routes consumed by the Marketplace location filter.
 
 ## 1. Scope and non-goals
 
@@ -17,7 +17,7 @@ In scope:
 - proposed integration sequence and acceptance checks.
 
 Out of scope:
-- Marketplace domain API implementation or backend changes beyond the approved Phase 1 shared-authentication boundary;
+- Marketplace listing/transaction domain API implementation or backend changes beyond the approved shared-platform contracts;
 - database access or schema migrations;
 - live listing creation, verification, moderation or publication;
 - enquiries, offers, transactions or payment processing;
@@ -294,13 +294,13 @@ The public Marketplace should use familiar asset-commerce discovery patterns whi
 The commerce-first header, public homepage, category directory/detail pages, search/filter presentation, asset listing cards and detail-page presentation are frontend experience improvements. The current local data remains demonstration-only. No Marketplace backend, database schema, live inventory, seller-verification, payment, transaction or Asset-domain transfer capability is created by this UI work.
 
 
-### Backend-backed public location discovery
+### Backend-backed public location discovery — implemented
 
-The shared backend already provides a public, read-only location reference API through the Locations module:
+Marketplace PR [#31](https://github.com/hlestakovjames/assetpass-marketplace/pull/31) merged the location dropdown integration. The shared backend already provides a public, read-only location reference API through the Locations module:
 
 - `GET /api/v1/locations/countries` — verified countries.
 - `GET /api/v1/locations/countries/:countryCode/regions` — verified administrative regions (Kenyan counties are represented as regions with `regionType: county`).
 - `GET /api/v1/locations/regions/:regionId/cities` — verified cities in a selected region.
 - `GET /api/v1/locations/countries/:countryCode/cities` — verified country-level cities without a region.
 
-The Marketplace search filter must consume these reference records through its same-origin `/api/v1/*` BFF, not maintain a second list of county/city values. For Kenya, the first-level location filter uses the verified `KE` administrative regions. The selected region name is used to filter the current illustrative listing dataset; this does not make the dataset live or imply that Marketplace listing search is integrated. A later live listing-search contract should use the stable region ID and canonical listing location projection. If the location API is unavailable or returns no verified records, the UI must show a clear unavailable/empty state and must not silently substitute hard-coded locations.
+The Marketplace search location dropdown consumes `GET /api/v1/locations/countries/KE/regions` through its same-origin `/api/v1/*` BFF; it does not maintain a second list of county/city values. The client accepts only verified records whose country code is `KE`. The dropdown includes loading, empty and unavailable states and does not silently substitute hard-coded locations. The selected region name currently filters the illustrative listing dataset by displayed location name; this does not make the dataset live or imply that Marketplace listing search is integrated. A later live listing-search contract should use the stable region ID and canonical listing location projection. City selection is not yet wired into the Marketplace search UI.
