@@ -18,10 +18,10 @@ This repository provides a dedicated, mobile-first Next.js Marketplace experienc
 
 ```bash
 npm install
-npm run dev -- -p 3002
+npm run dev
 ```
 
-Open http://localhost:3002.
+Open http://localhost:3000. Run only one AssetPass frontend locally at a time; the App and Marketplace use the same preferred development port, so stop the other frontend before starting the one you are testing. The BFF smoke test uses separate isolated ports (3102 and 3103) and does not change the frontend development port.
 
 Quality checks:
 
@@ -101,3 +101,10 @@ Draft integration: [PR #17](https://github.com/hlestakovjames/assetpass-marketpl
 The authenticated Marketplace account page distinguishes successful central AssetPass authentication from individual Marketplace participant entitlement. It offers an explicit opt-in acknowledgement and a separate opt-out action, and displays current organisation representation grants independently. Public discovery remains accessible without authentication. Client state is presentation only; participant and represented-organisation authorization remain backend-enforced.
 
 Marketplace typecheck, lint, build and Vercel preview checks passed for the current feature branch. The capability is not yet merged to the shared integration branch or deployed as an enabled production feature.
+
+
+## Marketplace shopping experience
+
+The public Marketplace is designed as an asset-commerce and discovery experience rather than a general corporate landing page. The global header keeps search prominent and provides category navigation; the catalogue supports category, location and condition filters, and asset detail pages present price/terms, location, condition and listing context in a scan-friendly layout. Services and providers remain discoverable as supporting capabilities.
+
+The current featured assets and listing details are explicitly illustrative interface previews. They are not live inventory, verified sellers, active offers or confirmed prices. Do not remove these disclosures or present sample records as live listings. Search, sorting and filters currently operate on the local demonstration dataset only. Live listing publication, seller verification, enquiry, offer, payment and transfer workflows remain gated on their approved backend/domain integrations.

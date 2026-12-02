@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { MarketplaceHeader } from "@/components/marketplace/marketplace-header";
 import { ArrowUpRight, MapPin } from "lucide-react";
 import { providers, sampleProviderNotice, serviceCategories } from "@/data/services";
 
@@ -17,7 +18,7 @@ export default async function ProvidersPage({ searchParams }: { searchParams: Se
 
   return (
     <main className="min-h-screen bg-[var(--surface)]">
-      <header className="bg-[var(--navy-deep)] text-white"><div className="site-container flex h-20 items-center justify-between"><Link href="/" className="text-lg font-extrabold">AssetPass <span className="text-teal-300">Marketplace</span></Link><nav className="flex gap-5 text-sm text-slate-300"><Link href="/services" className="hover:text-white">Services</Link><Link href="/" className="hover:text-white">Home</Link></nav></div></header>
+      <MarketplaceHeader/>
       <section className="site-container py-14 md:py-20">
         <p className="eyebrow">Provider directory</p><h1 className="section-title mt-3">Discover service providers.</h1><p className="muted mt-4 max-w-2xl text-sm leading-6">Explore provider profiles by capability and region. Profiles in this phase are fictional examples for interface demonstration, not verified businesses or recommendations.</p>
         <form action="/providers" className="mt-8 grid gap-3 rounded-2xl border border-[var(--line)] bg-white p-4 md:grid-cols-[1fr_240px_180px_auto] md:items-end">
