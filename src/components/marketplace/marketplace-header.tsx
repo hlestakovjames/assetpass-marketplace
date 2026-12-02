@@ -1,6 +1,6 @@
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Search } from "lucide-react";
-import { MarketplaceBrand } from "@/components/marketplace/marketplace-brand";
 
 export function MarketplaceHeader({ query = "" }: { query?: string }) {
   return (
@@ -8,7 +8,7 @@ export function MarketplaceHeader({ query = "" }: { query?: string }) {
       <div className="site-container">
         <div className="flex min-h-[76px] flex-wrap items-center gap-4 py-3 lg:flex-nowrap">
           <Link href="/" aria-label="AssetPass Marketplace home" className="shrink-0">
-            <MarketplaceBrand />
+            <span className="flex shrink-0 items-center gap-2.5"><Image src="/brand/AssetPass-Marketplace-Logo.png" alt="" width={96} height={42} className="h-10 w-24 rounded-lg bg-white p-1 object-contain" priority/><span className="leading-tight"><span className="block text-sm font-extrabold text-[var(--navy)]">AssetPass</span><span className="block text-[9px] font-extrabold uppercase tracking-[.16em] text-[var(--teal-dark)]">Marketplace</span></span></span>
           </Link>
           <form action="/search" role="search" className="order-3 flex min-w-0 basis-full items-center rounded-xl border border-slate-200 bg-slate-50 p-1.5 focus-within:border-[var(--teal)] focus-within:bg-white lg:order-none lg:ml-5 lg:basis-auto lg:flex-1">
             <Search size={18} className="ml-3 shrink-0 text-slate-400" />
