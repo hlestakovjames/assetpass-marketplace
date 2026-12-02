@@ -9,11 +9,11 @@ export function MarketplaceBrand({ className = "" }: { className?: string }) {
       aria-label="AssetPass Marketplace home"
     >
       <Image
-        src="/brand/Assetpass%20Marketplace%20icon.png"
+        src="/brand/AssetPass-Marketplace-Logo.png"
         alt=""
-        width={44}
-        height={44}
-        className="h-11 w-11 shrink-0 object-contain"
+        width={112}
+        height={48}
+        className="h-12 w-28 shrink-0 rounded-lg bg-white p-1 object-contain"
         priority
       />
       <span className="leading-tight">
