@@ -292,3 +292,15 @@ The public Marketplace should use familiar asset-commerce discovery patterns whi
 ### Current frontend implementation boundary
 
 The commerce-first header, public homepage, category directory/detail pages, search/filter presentation, asset listing cards and detail-page presentation are frontend experience improvements. The current local data remains demonstration-only. No Marketplace backend, database schema, live inventory, seller-verification, payment, transaction or Asset-domain transfer capability is created by this UI work.
+
+
+### Backend-backed public location discovery
+
+The shared backend already provides a public, read-only location reference API through the Locations module:
+
+- `GET /api/v1/locations/countries` — verified countries.
+- `GET /api/v1/locations/countries/:countryCode/regions` — verified administrative regions (Kenyan counties are represented as regions with `regionType: county`).
+- `GET /api/v1/locations/regions/:regionId/cities` — verified cities in a selected region.
+- `GET /api/v1/locations/countries/:countryCode/cities` — verified country-level cities without a region.
+
+The Marketplace search filter must consume these reference records through its same-origin `/api/v1/*` BFF, not maintain a second list of county/city values. For Kenya, the first-level location filter uses the verified `KE` administrative regions. The selected region name is used to filter the current illustrative listing dataset; this does not make the dataset live or imply that Marketplace listing search is integrated. A later live listing-search contract should use the stable region ID and canonical listing location projection. If the location API is unavailable or returns no verified records, the UI must show a clear unavailable/empty state and must not silently substitute hard-coded locations.
