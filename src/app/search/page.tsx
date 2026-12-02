@@ -3,6 +3,7 @@ import { ArrowDownUp, Filter, Search, SlidersHorizontal } from "lucide-react";
 import { MarketplaceHeader } from "@/components/marketplace/marketplace-header";
 import { ListingCard } from "@/components/marketplace/listing-card";
 import { categories, featuredListings, sampleNotice } from "@/data/marketplace";
+import { LocationFilter } from "@/components/marketplace/location-filter";
 
 type SearchPageProps = {
   searchParams: Promise<{ q?: string; location?: string; category?: string; condition?: string; sort?: string }>;
@@ -49,7 +50,7 @@ export default async function SearchPage({ searchParams }: SearchPageProps) {
               <select name="category" defaultValue={category} className="mt-2 w-full rounded-lg border border-[var(--line)] bg-white px-3 py-3 text-xs font-medium text-slate-700 outline-none focus:border-[var(--teal)]"><option value="">All categories</option>{categories.map((item) => <option key={item.name} value={item.name}>{item.name}</option>)}</select>
             </label>
             <label className="mt-4 block text-xs font-bold text-[var(--navy)]">Location
-              <select name="location" defaultValue={location} className="mt-2 w-full rounded-lg border border-[var(--line)] bg-white px-3 py-3 text-xs font-medium text-slate-700 outline-none focus:border-[var(--teal)]"><option value="">Anywhere</option><option value="Nairobi">Nairobi</option><option value="Thika">Thika</option><option value="Kisumu">Kisumu</option></select>
+              <LocationFilter defaultValue={location} />
             </label>
             <label className="mt-4 block text-xs font-bold text-[var(--navy)]">Condition
               <select name="condition" defaultValue={condition} className="mt-2 w-full rounded-lg border border-[var(--line)] bg-white px-3 py-3 text-xs font-medium text-slate-700 outline-none focus:border-[var(--teal)]"><option value="">Any condition</option>{[...new Set(featuredListings.map((item) => item.condition))].map((item) => <option key={item} value={item}>{item}</option>)}</select>
