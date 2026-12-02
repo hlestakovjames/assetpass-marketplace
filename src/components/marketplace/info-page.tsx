@@ -69,8 +69,11 @@ export function InfoPage({
           <nav className="flex flex-wrap gap-x-5 gap-y-2" aria-label="Information pages">
             <Link href="/about" className="hover:text-[var(--teal-dark)]">About</Link>
             <Link href="/help" className="hover:text-[var(--teal-dark)]">Help centre</Link>
+            <Link href="/contact" className="hover:text-[var(--teal-dark)]">Contact</Link>
             <Link href="/terms" className="hover:text-[var(--teal-dark)]">Terms</Link>
             <Link href="/privacy" className="hover:text-[var(--teal-dark)]">Privacy</Link>
+            <a href="mailto:marketplace@nexushubgroup.co.ke" className="hover:text-[var(--teal-dark)]">Marketplace enquiries</a>
+            <a href="mailto:marketplace.support@nexushubgroup.co.ke" className="hover:text-[var(--teal-dark)]">Marketplace support</a>
           </nav>
         </div>
       </footer>
