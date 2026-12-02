@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { MarketplaceHeader } from "@/components/marketplace/marketplace-header";
 import { ArrowRight, BriefcaseBusiness, MapPin } from "lucide-react";
 import { marketplaceServices, providers, sampleProviderNotice, serviceCategories } from "@/data/services";
 
@@ -19,7 +20,7 @@ export default async function ServicesPage({ searchParams }: { searchParams: Sea
 
   return (
     <main className="min-h-screen bg-[var(--surface)]">
-      <header className="bg-[var(--navy-deep)] text-white"><div className="site-container flex h-20 items-center justify-between"><Link href="/" className="text-lg font-extrabold">AssetPass <span className="text-teal-300">Marketplace</span></Link><nav className="flex gap-5 text-sm text-slate-300"><Link href="/providers" className="hover:text-white">Providers</Link><Link href="/" className="hover:text-white">Home</Link></nav></div></header>
+      <MarketplaceHeader/>
       <section className="site-container py-14 md:py-20">
         <p className="eyebrow">Marketplace services</p><h1 className="section-title mt-3">Find support for the assets you own or manage.</h1><p className="muted mt-4 max-w-2xl text-sm leading-6">Explore service areas and illustrative provider profiles. Public discovery is open; engagement workflows will be introduced only when the relevant platform safeguards are available.</p>
         <form action="/services" className="mt-8 grid gap-3 rounded-2xl border border-[var(--line)] bg-white p-4 md:grid-cols-[1fr_220px_180px_auto] md:items-end">
