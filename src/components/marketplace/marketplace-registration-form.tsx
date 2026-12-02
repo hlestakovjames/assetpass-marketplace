@@ -321,7 +321,7 @@ export function MarketplaceRegistrationForm() {
         <p className="muted mt-3 text-sm leading-7">{success}</p>
         {mode === "individual" && (
           <div className="mt-3 space-y-3">
-            <p className="muted text-sm leading-6">A verification link has been sent to <strong>{individual.email}</strong>. Verify this email address before signing in. Verification activates your central AssetPass identity automatically; no routine administrator approval is required. If you already have an identity, sign in instead of creating a duplicate.</p>
+            <p className="muted text-sm leading-6">Check the inbox for <strong>{individual.email}</strong> for a verification link. If it does not arrive, use the resend action below. Verify this email address before signing in. Verification activates your central AssetPass identity automatically; no routine administrator approval is required. If you already have an identity, sign in instead of creating a duplicate.</p>
             <button type="button" disabled={resendingVerification} onClick={async () => {
               setResendingVerification(true);
               setResendMessage("");
