@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowDownUp, Filter, MapPin, Search, SlidersHorizontal } from "lucide-react";
+import { ArrowDownUp, Filter, Search, SlidersHorizontal } from "lucide-react";
 import { MarketplaceHeader } from "@/components/marketplace/marketplace-header";
 import { ListingCard } from "@/components/marketplace/listing-card";
 import { categories, featuredListings, sampleNotice } from "@/data/marketplace";
