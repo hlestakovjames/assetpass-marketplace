@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { MarketplaceBrand } from "@/components/marketplace/marketplace-brand";
 import {
@@ -122,7 +123,7 @@ export default function HomePage() {
 
       <footer className="bg-[#081726] py-10 text-slate-400">
         <div className="site-container flex flex-col justify-between gap-7 md:flex-row md:items-center">
-          <div className="flex items-center gap-3"><span className="flex h-9 w-9 items-center justify-center rounded-lg bg-[var(--teal)] font-black text-white">A</span><div><p className="text-sm font-bold text-white">AssetPass Marketplace</p><p className="text-[10px]">Discover value. Connect with confidence.</p></div></div>
+          <div className="flex items-center gap-3"><Image src="/brand/AssetPass-Marketplace-Logo.png" alt="AssetPass Marketplace" width={140} height={52} className="h-12 w-32 rounded-lg bg-white p-1 object-contain" /><div><p className="text-sm font-bold text-white">AssetPass Marketplace</p><p className="text-[10px]">Discover value. Connect with confidence.</p></div></div>
           <div className="flex flex-wrap gap-x-6 gap-y-3 text-xs"><a href="/about" className="hover:text-white">About</a><a href="/help" className="hover:text-white">Help centre</a><a href="/contact" className="hover:text-white">Contact</a><a href="/terms" className="hover:text-white">Terms</a><a href="/privacy" className="hover:text-white">Privacy</a><a href="https://assetpass.nexushubgroup.co.ke" className="hover:text-white">AssetPass website</a><a href="mailto:marketplace@nexushubgroup.co.ke">Marketplace enquiries</a><a href="mailto:marketplace.support@nexushubgroup.co.ke">Marketplace support</a></div>
           <p className="text-[10px]">© {new Date().getFullYear()} AssetPass. All rights reserved.</p>
         </div>
