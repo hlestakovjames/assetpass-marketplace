@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useState, type FormEvent } from "react";
 import { ArrowLeft, ArrowRight, Building2, CheckCircle2, UserRound } from "lucide-react";
+import { resendEmailVerification, resendOrganizationOnboardingVerification } from "@/features/authentication/auth-client";
 
 type RegistrationMode = "individual" | "organization";
 type OrganizationValues = {
@@ -126,6 +127,8 @@ export function MarketplaceRegistrationForm() {
   const [error, setError] = useState("");
   const [success, setSuccess] = useState("");
   const [applicationId, setApplicationId] = useState("");
+  const [resendingVerification, setResendingVerification] = useState(false);
+  const [resendMessage, setResendMessage] = useState("");
   const [individual, setIndividual] = useState({
     firstName: "",
     middleName: "",
@@ -316,20 +319,39 @@ export function MarketplaceRegistrationForm() {
         <p className="eyebrow mt-6">Registration received</p>
         <h1 className="mt-2 text-2xl font-extrabold text-[var(--navy)]">{mode === "individual" ? "Your Marketplace account application" : "Your organisation application"}</h1>
         <p className="muted mt-3 text-sm leading-7">{success}</p>
-        {mode === "individual" && <p className="muted mt-3 text-sm leading-6">If you already have an AssetPass identity, sign in instead. A duplicate registration will not create another identity or automatically enable Marketplace; you can explicitly opt in from your Marketplace account settings.</p>}
+        {mode === "individual" && (
+          <div className="mt-3 space-y-3">
+            <p className="muted text-sm leading-6">Check the inbox for <strong>{individual.email}</strong> for a verification link. If it does not arrive, use the resend action below. Verify this email address before signing in. Verification activates your central AssetPass identity automatically; no routine administrator approval is required. If you already have an identity, sign in instead of creating a duplicate.</p>
+            <button type="button" disabled={resendingVerification} onClick={async () => {
+              setResendingVerification(true);
+              setResendMessage("");
+              try { setResendMessage((await resendEmailVerification(individual.email)).message); }
+              catch (cause) { setResendMessage(cause instanceof Error ? cause.message : "Unable to request another verification email."); }
+              finally { setResendingVerification(false); }
+            }} className="text-sm font-bold text-[var(--teal-dark)] disabled:opacity-60">{resendingVerification ? "Requesting…" : "Resend verification email"}</button>
+          </div>
+        )}
         {mode === "organization" && (
           <div className="mt-5 rounded-2xl bg-[var(--surface)] p-4 text-sm leading-6 text-[var(--ink)]">
             {applicationId && <p className="font-semibold">Application reference: {applicationId}</p>}
-            <p className="mt-2">The organisation will remain under review until Platform Administration makes a decision. No personal account has been created. Use the restricted application status page to upload the required representative-authority and registration/establishment evidence.</p>
-            <p className="mt-2">After approval, the named representative must create or use an approved AssetPass identity with the same representative email to accept the organisation claim invitation.</p>
-            <p className="mt-2">Email verification is optional and does not delay review.</p>
+            <p className="mt-2">The application remains pending until the named representative verifies <strong>{organization.representativeEmail}</strong>. Verification moves it into the separate organisation review process; it does not certify legal existence or representative authority.</p>
+            <p className="mt-2">No personal account is created at this stage. After the organisation is approved, the representative can create or use a central AssetPass identity with this same email address. That account is activated by email verification, not by the organisation review decision.</p>
+            <p className="mt-2">Use the restricted application session to upload the required representative-authority and registration/establishment evidence.</p>
+            <button type="button" disabled={resendingVerification} onClick={async () => {
+              setResendingVerification(true);
+              setResendMessage("");
+              try { setResendMessage((await resendOrganizationOnboardingVerification(organization.representativeEmail)).message); }
+              catch (cause) { setResendMessage(cause instanceof Error ? cause.message : "Unable to request another verification email."); }
+              finally { setResendingVerification(false); }
+            }} className="mt-3 text-sm font-bold text-[var(--teal-dark)] disabled:opacity-60">{resendingVerification ? "Requesting…" : "Resend representative verification email"}</button>
           </div>
         )}
+        {resendMessage && <p role="status" className="mt-3 text-sm text-[var(--muted)]">{resendMessage}</p>}
         <div className="mt-7 flex flex-wrap gap-3">
           {mode === "organization" ? (
             <Link href="/account/organization-application" className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-[var(--teal)] px-5 text-sm font-bold text-white">View application status <ArrowRight size={15}/></Link>
           ) : (
-            <span className="inline-flex min-h-11 items-center rounded-xl bg-[var(--surface)] px-5 text-sm font-semibold text-[var(--navy)]">Sign-in becomes available after internal review</span>
+            <Link href="/account/sign-in" className="inline-flex min-h-11 items-center rounded-xl bg-[var(--surface)] px-5 text-sm font-semibold text-[var(--navy)]">Continue to sign in after verification</Link>
           )}
           <Link href="/" className="inline-flex min-h-11 items-center rounded-xl border border-[var(--line)] px-5 text-sm font-semibold text-[var(--navy)]">Continue exploring</Link>
         </div>
@@ -368,7 +390,7 @@ export function MarketplaceRegistrationForm() {
           </div>
           {error && <p role="alert" className="rounded-xl border border-rose-200 bg-rose-50 p-3 text-sm text-rose-700">{error}</p>}
           <button type="submit" disabled={busy} className="flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-[var(--teal)] px-5 text-sm font-bold text-white hover:bg-[var(--teal-dark)] disabled:opacity-60">{busy ? "Submitting…" : "Create Marketplace account"} <ArrowRight size={16}/></button>
-          <p className="muted text-xs leading-5">New accounts remain pending internal Platform Administration review. Email verification is optional and does not replace approval.</p>
+          <p className="muted text-xs leading-5">New accounts remain inactive until the email address is verified. Verification is the routine account-activation gate; no generic administrator approval is required.</p>
         </form>
       ) : (
         <form onSubmit={submitOrganization} className="mt-7 space-y-5">
@@ -428,7 +450,7 @@ export function MarketplaceRegistrationForm() {
                 <label className="flex items-start gap-3"><input type="checkbox" checked={organizationMarketplaceTermsAccepted} onChange={(e) => setOrganizationMarketplaceTermsAccepted(e.target.checked)} className="mt-1 h-4 w-4"/><span>I am authorised to accept the current Marketplace participation conditions described in the interim <Link href="/terms" className="font-semibold text-[var(--teal-dark)] underline">Terms page</Link> on behalf of the organisation. I understand final legally reviewed terms will be required before live transactions.</span></label>
                 <label className="flex items-start gap-3"><input type="checkbox" checked={organizationMarketplaceParticipationAccepted} onChange={(e) => setOrganizationMarketplaceParticipationAccepted(e.target.checked)} className="mt-1 h-4 w-4"/><span>I explicitly request Marketplace participation for this organisation. I understand this does not activate AssetPass App access or grant any individual the authority to list, sell, own or take custody of assets.</span></label>
               </div>
-              <p className="muted text-xs leading-5">The representative email and official organisation email are recorded separately. The representative must later create or use an approved central AssetPass identity with the same representative email to accept the organisation claim invitation.</p>
+              <p className="muted text-xs leading-5">The representative email and official organisation email are recorded separately. The representative must later create or use an active, email-verified central AssetPass identity with the same representative email to accept the organisation claim invitation.</p>
               <div className="flex gap-3"><button type="button" onClick={() => setStep(2)} className="min-h-11 rounded-xl border border-[var(--line)] px-5 text-sm font-semibold text-[var(--navy)]">Back</button><button type="submit" disabled={busy} className="flex min-h-11 flex-1 items-center justify-center gap-2 rounded-xl bg-[var(--teal)] text-sm font-bold text-white disabled:opacity-60">{busy ? "Submitting…" : "Submit organisation application"} <ArrowRight size={15}/></button></div>
             </div>
           )}

@@ -241,6 +241,65 @@ export async function revokeMarketplace(reason: string): Promise<void> {
   await restoreSession();
 }
 
+export async function verifyEmailAddress(token: string): Promise<{ message: string }> {
+  const response = await fetch(`${API_BASE_URL}/auth/verify-email`, {
+    method: "POST",
+    credentials: "same-origin",
+    cache: "no-store",
+    headers: { "Content-Type": "application/json", Accept: "application/json" },
+    body: JSON.stringify({ token }),
+  });
+  const payload = await readPayload<{ message?: unknown }>(response);
+  if (!response.ok) throw new Error(errorMessage(payload, "This verification link is invalid or has expired."));
+  return { message: typeof payload?.message === "string" ? payload.message : "Your email address has been verified. You can now sign in." };
+}
+
+export async function resendEmailVerification(email: string): Promise<{ message: string }> {
+  const response = await fetch(`${API_BASE_URL}/auth/resend-verification`, {
+    method: "POST",
+    credentials: "same-origin",
+    cache: "no-store",
+    headers: { "Content-Type": "application/json", Accept: "application/json" },
+    body: JSON.stringify({ email }),
+  });
+  const payload = await readPayload<{ message?: unknown }>(response);
+  if (!response.ok) throw new Error(errorMessage(payload, "Unable to request another verification email."));
+  return { message: typeof payload?.message === "string" ? payload.message : "If the address can be registered, a verification email will be sent shortly." };
+}
+
+export async function verifyOrganizationOnboardingEmail(token: string): Promise<{ message: string; onboardingSessionToken: string; onboardingSessionExpiresAt: string }> {
+  const response = await fetch(`${API_BASE_URL}/organizations/onboarding/verify-email`, {
+    method: "POST",
+    credentials: "same-origin",
+    cache: "no-store",
+    headers: { "Content-Type": "application/json", Accept: "application/json" },
+    body: JSON.stringify({ token }),
+  });
+  const payload = await readPayload<{ message?: unknown; onboardingSessionToken?: unknown; onboardingSessionExpiresAt?: unknown }>(response);
+  if (!response.ok) throw new Error(errorMessage(payload, "This organisation verification link is invalid or has expired."));
+  if (typeof payload?.onboardingSessionToken !== "string" || typeof payload.onboardingSessionExpiresAt !== "string") {
+    throw new Error("The organisation onboarding session could not be restored. Please contact support.");
+  }
+  return {
+    message: typeof payload.message === "string" ? payload.message : "Representative email verified. Your organisation application has entered review.",
+    onboardingSessionToken: payload.onboardingSessionToken,
+    onboardingSessionExpiresAt: payload.onboardingSessionExpiresAt,
+  };
+}
+
+export async function resendOrganizationOnboardingVerification(representativeEmail: string): Promise<{ message: string }> {
+  const response = await fetch(`${API_BASE_URL}/organizations/onboarding/resend-verification`, {
+    method: "POST",
+    credentials: "same-origin",
+    cache: "no-store",
+    headers: { "Content-Type": "application/json", Accept: "application/json" },
+    body: JSON.stringify({ representativeEmail }),
+  });
+  const payload = await readPayload<{ message?: unknown }>(response);
+  if (!response.ok) throw new Error(errorMessage(payload, "Unable to request another representative verification email."));
+  return { message: typeof payload?.message === "string" ? payload.message : "If a pending organisation application exists, a verification email will be sent." };
+}
+
 export async function requestPasswordReset(email: string): Promise<{ message: string }> {
   const response = await fetch(`${API_BASE_URL}/auth/password-reset/request`, {
     method: "POST",
