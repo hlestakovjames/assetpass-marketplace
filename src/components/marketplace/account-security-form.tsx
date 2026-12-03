@@ -53,7 +53,7 @@ export function AccountSecurityForm() {
 
   return (
     <MarketplaceDashboardShell dashboard="account">
-    <main className="grid min-h-screen place-items-center bg-[var(--surface)] px-5 py-12">
+    <div className="grid min-h-screen place-items-center bg-[var(--surface)] px-5 py-12">
       <section className="w-full max-w-lg rounded-3xl border border-[var(--line)] bg-white p-8 shadow-sm">
         <Link href="/account" className="inline-flex items-center gap-2 text-sm font-semibold text-[var(--muted)] hover:text-[var(--navy)]"><ArrowLeft size={15}/> Back to account</Link>
         <div className="mt-9 flex h-12 w-12 items-center justify-center rounded-2xl bg-[#e4f5f1] text-[var(--teal-dark)]"><KeyRound size={22}/></div>
@@ -75,7 +75,7 @@ export function AccountSecurityForm() {
           </form>
         )}
       </section>
-    </main>
+    </div>
     </MarketplaceDashboardShell>
   );
 }
