@@ -18,6 +18,10 @@ export type AuthenticatedUser = {
   profile?: unknown;
   platformRoles?: string[];
   platformPermissions?: string[];
+  /** Marketplace-scoped permissions supplied by the backend when the control-plane identity contract is available. */
+  marketplacePermissions?: string[];
+  /** Resource-scoped listing capabilities supplied by the backend when seller-authority contracts are available. */
+  marketplaceListingCapabilities?: string[];
   organizations?: unknown[];
   availableWorkspaces?: unknown[];
   defaultWorkspace?: unknown;
