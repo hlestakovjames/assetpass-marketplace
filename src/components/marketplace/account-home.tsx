@@ -75,7 +75,7 @@ export function AccountHome() {
 
   return (
     <MarketplaceDashboardShell dashboard="account">
-    <main className="min-h-screen bg-[var(--surface)] px-5 py-12">
+    <div className="min-h-screen bg-[var(--surface)] px-5 py-12">
       <div className="mx-auto max-w-3xl">
         <Link href="/" className="text-sm font-semibold text-[var(--muted)] hover:text-[var(--navy)]">← Back to Marketplace</Link>
         <div className="mt-8 rounded-3xl border border-[var(--line)] bg-white p-7 shadow-sm sm:p-9">
@@ -207,7 +207,7 @@ export function AccountHome() {
           </div>
         </div>
       </div>
-    </main>
+    </div>
     </MarketplaceDashboardShell>
   );
 }
