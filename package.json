@@ -8,7 +8,8 @@
     "start": "next start",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
-    "test:proxy": "node tests/api-proxy-smoke.mjs"
+    "test:proxy": "node tests/api-proxy-smoke.mjs",
+    "test:navigation": "node tests/marketplace-navigation-readiness.mjs"
   },
   "dependencies": {
     "lucide-react": "^0.468.0",
