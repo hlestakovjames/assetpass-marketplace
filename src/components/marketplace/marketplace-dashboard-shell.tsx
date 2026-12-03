@@ -11,6 +11,7 @@ import {
   type MarketplaceNavigationGroup,
 } from "@/config/marketplace-navigation";
 import { useAuth } from "@/features/authentication/auth-provider";
+import { ACCOUNT_CENTER_URL } from "@/config/account-center";
 
 function NavigationGroups({
   groups,
@@ -154,6 +155,7 @@ export function MarketplaceDashboardShell({
           </form>
           <div className="order-2 ml-auto flex shrink-0 items-center gap-3 lg:order-3">
             <span className="hidden max-w-44 truncate text-xs font-semibold text-slate-500 sm:inline">{user.fullName}</span>
+            <a href={ACCOUNT_CENTER_URL} className="inline-flex min-h-10 items-center rounded-lg border border-slate-200 px-3 text-xs font-semibold text-slate-600 hover:bg-slate-50">My Account</a>
             <button type="button" onClick={() => void handleLogout()} className="inline-flex min-h-10 items-center gap-2 rounded-lg border border-slate-200 px-3 text-xs font-semibold text-slate-600 hover:bg-slate-50"><LogOut size={14}/> Sign out</button>
           </div>
         </div>
