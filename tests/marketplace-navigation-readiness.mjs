@@ -9,6 +9,7 @@ const accountHome = read("../src/components/marketplace/account-home.tsx");
 const accountCenterConfig = read("../src/config/account-center.ts");
 const dashboardShell = read("../src/components/marketplace/marketplace-dashboard-shell.tsx");
 const publicHeader = read("../src/components/marketplace/marketplace-header.tsx");
+const legacySecurityRoute = read("../src/app/account/security/page.tsx");
 
 for (const dashboard of ["individual", "organization", "seller", "admin"]) {
   assert.ok(registry.includes(`${dashboard}: [`), `${dashboard} navigation registry must exist`);
@@ -44,6 +45,8 @@ assert.match(accountHome, /href=\{ACCOUNT_CENTER_URL\}/, "Marketplace account ov
 assert.match(dashboardShell, /href=\{ACCOUNT_CENTER_URL\}/, "Authenticated Marketplace dashboards must expose My Account");
 assert.match(publicHeader, /href=\{ACCOUNT_CENTER_URL\}/, "Public Marketplace navigation must expose My Account");
 assert.doesNotMatch(registry, /\/account\/security/, "Marketplace must not retain a duplicate central security destination");
+assert.match(legacySecurityRoute, /redirect\(ACCOUNT_CENTER_URL\)/, "legacy Marketplace security route must redirect to Account Center");
+assert.equal(existsSync(new URL("../src/components/marketplace/account-security-form.tsx", import.meta.url)), false, "duplicate Marketplace password editor must be removed");
 
 for (const route of [
   "../src/app/account/individual/[module]/page.tsx",
