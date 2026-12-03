@@ -37,7 +37,7 @@ const entry = (
  */
 export const MARKETPLACE_NAVIGATION: Record<Exclude<MarketplaceDashboard, "account">, readonly MarketplaceNavigationItem[]> = {
   individual: [
-    entry("overview", "Overview", "Individual participant", "/account/individual/overview", "pending", "Personal Marketplace activity and action summary."),
+    entry("overview", "Overview", "Individual participant", "/account/individual/overview", "implemented", "Your individual Marketplace participant home."),
     entry("discover", "Discover", "Individual participant", "/search", "implemented", "Reuse the existing public Marketplace discovery experience."),
     entry("saved-listings", "Saved listings", "My activity", "/account/individual/saved-listings", "pending", "Personal saved listings and collections."),
     entry("my-listings", "My listings", "Selling", "/account/individual/my-listings", "pending", "Listings owned personally or managed under explicit authority."),
@@ -49,7 +49,7 @@ export const MARKETPLACE_NAVIGATION: Record<Exclude<MarketplaceDashboard, "accou
     entry("settings", "Marketplace settings", "Account", "/account#individual-participation", "implemented", "Existing individual Marketplace participation and consent controls."),
   ],
   organization: [
-    entry("overview", "Overview", "Organisation participant", "/account/organisations/:organizationId/overview", "pending", "Organisation Marketplace participation, activity and pending actions."),
+    entry("overview", "Overview", "Organisation participant", "/account/organisations/:organizationId/overview", "implemented", "Your authorised organisation Marketplace participant home."),
     entry("discover", "Discover", "Organisation participant", "/search", "implemented", "Reuse public discovery while keeping participant actions organisation-scoped."),
     entry("listings", "Organisational listings", "Organisation activity", "/account/organisations/:organizationId/listings", "pending", "Organisation drafts, published, restricted and historical listings."),
     entry("buying", "Buying activities", "Buying", "/account/organisations/:organizationId/buying", "pending", "Organisation enquiries, offers and purchase requests."),
