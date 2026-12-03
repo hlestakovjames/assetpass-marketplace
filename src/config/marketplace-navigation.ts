@@ -1,4 +1,5 @@
 import type { AuthenticatedUser } from "@/features/authentication/auth-client";
+import { ACCOUNT_CENTER_URL } from "@/config/account-center";
 
 export type MarketplaceDashboard = "account" | "individual" | "organization" | "seller" | "admin";
 export type MarketplaceReadiness = "implemented" | "pending";
@@ -96,7 +97,7 @@ export const MARKETPLACE_NAVIGATION: Record<Exclude<MarketplaceDashboard, "accou
 
 export const ACCOUNT_NAVIGATION: readonly MarketplaceNavigationItem[] = [
   entry("overview", "Account overview", "Account", "/account", "implemented", "Central AssetPass identity and Marketplace participation controls."),
-  entry("security", "Account security", "Account", "/account/security", "implemented", "Password and session security controls."),
+  entry("my-account", "My Account", "Account", ACCOUNT_CENTER_URL, "implemented", "Manage your central AssetPass identity and security in Account Center."),
   entry("individual-participation", "Individual participation", "Participation", "/account#individual-participation", "implemented", "Manage individual Marketplace consent and entitlement."),
   entry("organisation-participation", "Organisation participation", "Participation", "/account#organisation-participation", "implemented", "Manage organisation participation and representative controls where authorized."),
 ];

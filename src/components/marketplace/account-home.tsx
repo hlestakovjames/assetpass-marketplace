@@ -8,6 +8,7 @@ import { useAuth } from "@/features/authentication/auth-provider";
 import { optInMarketplace, revokeMarketplace } from "@/features/authentication/auth-client";
 import { OrganizationMarketplaceAccess } from "@/components/marketplace/organization-marketplace-access";
 import { MarketplaceDashboardShell } from "@/components/marketplace/marketplace-dashboard-shell";
+import { ACCOUNT_CENTER_URL } from "@/config/account-center";
 
 export function AccountHome() {
   const router = useRouter();
@@ -93,11 +94,11 @@ export function AccountHome() {
               <p className="mt-3 break-all text-sm font-semibold text-[var(--ink)]">{user.email}</p>
               <p className="mt-2 text-xs capitalize text-[var(--muted)]">Account status: {user.status.replaceAll("_", " ")}</p>
             </div>
-            <Link href="/account/security" className="group rounded-2xl border border-[var(--line)] bg-[var(--surface)] p-5 transition hover:border-[var(--teal)]">
-              <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wide text-[var(--muted)]"><ShieldCheck size={15}/> Account security</div>
-              <p className="mt-3 text-sm font-semibold text-[var(--ink)]">Password and sessions</p>
-              <p className="mt-2 flex items-center gap-1 text-xs font-semibold text-[var(--teal-dark)]">Manage security <ArrowRight size={13} className="transition group-hover:translate-x-1"/></p>
-            </Link>
+            <a href={ACCOUNT_CENTER_URL} className="group rounded-2xl border border-[var(--line)] bg-[var(--surface)] p-5 transition hover:border-[var(--teal)]">
+              <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wide text-[var(--muted)]"><ShieldCheck size={15}/> Central account</div>
+              <p className="mt-3 text-sm font-semibold text-[var(--ink)]">Profile, password and sessions</p>
+              <p className="mt-2 flex items-center gap-1 text-xs font-semibold text-[var(--teal-dark)]">Open My Account <ArrowRight size={13} className="transition group-hover:translate-x-1"/></p>
+            </a>
           </div>
           {error && <p role="alert" className="mt-5 rounded-xl border border-rose-200 bg-rose-50 p-3 text-sm text-rose-700">{error}</p>}
           <section id="individual-participation" className="mt-7 rounded-2xl border border-[var(--line)] bg-[var(--surface)] p-5">

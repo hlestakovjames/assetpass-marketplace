@@ -6,6 +6,10 @@ const registry = read("../src/config/marketplace-navigation.ts");
 const shell = read("../src/components/marketplace/marketplace-dashboard-shell.tsx");
 const pending = read("../src/components/marketplace/marketplace-module-pending-page.tsx");
 const accountHome = read("../src/components/marketplace/account-home.tsx");
+const accountCenterConfig = read("../src/config/account-center.ts");
+const dashboardShell = read("../src/components/marketplace/marketplace-dashboard-shell.tsx");
+const publicHeader = read("../src/components/marketplace/marketplace-header.tsx");
+const legacySecurityRoute = read("../src/app/account/security/page.tsx");
 
 for (const dashboard of ["individual", "organization", "seller", "admin"]) {
   assert.ok(registry.includes(`${dashboard}: [`), `${dashboard} navigation registry must exist`);
@@ -35,6 +39,14 @@ assert.match(pending, /Integration pending/, "Pending destinations must be clear
 assert.doesNotMatch(pending, /apiFetch|fetch\(/, "Pending destinations must not call unimplemented APIs");
 assert.match(accountHome, /id="individual-participation"/, "Account shell must expose the individual participation anchor");
 assert.match(accountHome, /id="organisation-participation"/, "Account shell must expose the organisation participation anchor");
+assert.match(accountCenterConfig, /account\.assetpass\.nexushubgroup\.co\.ke/, "Account Center must use the canonical proposed origin by default");
+assert.match(registry, /entry\("my-account", "My Account", "Account", ACCOUNT_CENTER_URL/, "Marketplace account navigation must link to Account Center");
+assert.match(accountHome, /href=\{ACCOUNT_CENTER_URL\}/, "Marketplace account overview must link central account management externally");
+assert.match(dashboardShell, /href=\{ACCOUNT_CENTER_URL\}/, "Authenticated Marketplace dashboards must expose My Account");
+assert.match(publicHeader, /href=\{ACCOUNT_CENTER_URL\}/, "Public Marketplace navigation must expose My Account");
+assert.doesNotMatch(registry, /\/account\/security/, "Marketplace must not retain a duplicate central security destination");
+assert.match(legacySecurityRoute, /redirect\(ACCOUNT_CENTER_URL\)/, "legacy Marketplace security route must redirect to Account Center");
+assert.equal(existsSync(new URL("../src/components/marketplace/account-security-form.tsx", import.meta.url)), false, "duplicate Marketplace password editor must be removed");
 
 for (const route of [
   "../src/app/account/individual/[module]/page.tsx",
