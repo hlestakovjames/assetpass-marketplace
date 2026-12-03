@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
-import { ArrowRight, LogOut, ShieldCheck, UserRound } from "lucide-react";
+import { ArrowRight, ShieldCheck, UserRound } from "lucide-react";
 import { useAuth } from "@/features/authentication/auth-provider";
 import { optInMarketplace, revokeMarketplace } from "@/features/authentication/auth-client";
 import { OrganizationMarketplaceAccess } from "@/components/marketplace/organization-marketplace-access";
@@ -11,7 +11,7 @@ import { MarketplaceDashboardShell } from "@/components/marketplace/marketplace-
 
 export function AccountHome() {
   const router = useRouter();
-  const { user, status, logout, retrySessionRestore } = useAuth();
+  const { user, status, retrySessionRestore } = useAuth();
   const [busy, setBusy] = useState(false);
   const [acknowledgement, setAcknowledgement] = useState(false);
   const [marketplaceTermsAccepted, setMarketplaceTermsAccepted] = useState(false);
@@ -57,12 +57,6 @@ export function AccountHome() {
     } finally {
       setBusy(false);
     }
-  }
-
-  async function handleLogout() {
-    await logout();
-    router.replace("/account/sign-in");
-    router.refresh();
   }
 
   if (status === "loading") {
@@ -209,7 +203,7 @@ export function AccountHome() {
 
           <div className="mt-8 flex flex-wrap items-center justify-between gap-3 border-t border-[var(--line)] pt-6">
             <Link href="/" className="text-sm font-semibold text-[var(--teal-dark)] hover:underline">Continue exploring Marketplace</Link>
-            <button onClick={() => void handleLogout()} className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-rose-200 px-4 text-sm font-semibold text-rose-700 hover:bg-rose-50"><LogOut size={15}/> Sign out</button>
+            
           </div>
         </div>
       </div>
