@@ -30,7 +30,7 @@ function NavigationGroups({
             {group.items.map((item) => {
               const baseHref = item.href.split("#")[0];
               const active = item.readiness === "implemented" && !item.href.includes("#") &&
-                (pathname === baseHref || pathname.startsWith(baseHref + "/"));
+                pathname === baseHref;
               return (
                 <li key={item.key + item.href}>
                   {item.readiness === "implemented" ? (
