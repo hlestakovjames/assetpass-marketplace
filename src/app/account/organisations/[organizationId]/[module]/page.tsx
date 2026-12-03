@@ -3,7 +3,6 @@ import { MarketplaceDashboardShell } from "@/components/marketplace/marketplace-
 import { MarketplaceModulePendingPage } from "@/components/marketplace/marketplace-module-pending-page";
 import { pendingMarketplaceModule } from "@/config/marketplace-navigation";
 
-export const instant = false;
 
 export default async function OrganisationParticipantModulePage({
   params,
