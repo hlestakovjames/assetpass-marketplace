@@ -108,3 +108,17 @@ Marketplace typecheck, lint, build and Vercel preview checks passed for the curr
 The public Marketplace is designed as an asset-commerce and discovery experience rather than a general corporate landing page. The global header keeps search prominent and provides category navigation; the catalogue supports category, location and condition filters, and asset detail pages present price/terms, location, condition and listing context in a scan-friendly layout. Services and providers remain discoverable as supporting capabilities.
 
 The current featured assets and listing details are explicitly illustrative interface previews. They are not live inventory, verified sellers, active offers or confirmed prices. Do not remove these disclosures or present sample records as live listings. Search, sorting and listing-result filters still operate on the local demonstration dataset only. The location dropdown options are now loaded from the backend's verified Kenyan administrative-region reference data through the same-origin BFF; selecting a region filters only the illustrative local records by their displayed location name. This does not connect live listing search or make sample inventory live. Live listing publication, seller verification, enquiry, offer, payment and transfer workflows remain gated on their approved backend/domain integrations.
+
+## Four-experience dashboard navigation readiness
+
+The authenticated Marketplace now has a central route catalogue at `src/config/marketplace-navigation.ts` for Individual Participant, Organisation Participant, Seller / Listing Manager and Marketplace Administrator, plus the shared account area. The authenticated `MarketplaceDashboardShell` provides responsive desktop navigation and a mobile drawer. The public shopping/discovery header and its mobile category navigation remain unchanged.
+
+The route catalogue is structural readiness, not operational feature delivery:
+- Individual Participant navigation requires the backend-resolved active Marketplace entitlement.
+- Organisation Participant navigation requires an effective Marketplace representative grant for the exact organisation.
+- Seller / Listing Manager navigation requires explicit backend listing-capability claims; it is a delegated capacity, not a separate identity or workspace.
+- Marketplace Administrator navigation requires the exact Marketplace-scoped permission for each module. It is not inferred from Platform roles or Global Administrator labels.
+
+The current Marketplace mainline identity response does not yet expose `marketplacePermissions` or `marketplaceListingCapabilities`. Those optional type slots are forward-compatible only; until the backend supplies them, Seller and Marketplace Administrator navigation remain hidden and direct routes are blocked. No unknown API is called to populate them.
+
+Known pending destinations display a static integration-pending shell with no fabricated records, simulated actions or speculative API calls. Listing, eligibility, evidence, offers, enquiries, transactions, payment, agreement, fulfilment, moderation and appeals remain unimplemented until their Phase 4 backend contracts and roadmap gates are approved. See [Navigation Readiness Architecture](docs/navigation-readiness-architecture.md) and the [Four-Dashboard Architecture](../assetpass-docs/marketplace/four-dashboard-architecture-and-functional-specification.md) in the documentation repository.
