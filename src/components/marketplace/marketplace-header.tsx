@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
 import { ArrowRight, Menu, Search, X } from "lucide-react";
+import { ACCOUNT_CENTER_URL } from "@/config/account-center";
 
 const categoryLinks = [
   { href: "/categories", label: "All categories" },
@@ -36,6 +37,7 @@ export function MarketplaceHeader({ query = "" }: { query?: string }) {
           </Link>
 
           <div className="ml-auto flex shrink-0 items-center gap-2 lg:order-3">
+            <a href={ACCOUNT_CENTER_URL} className="hidden rounded-lg px-3 py-2.5 text-sm font-semibold text-slate-600 transition hover:bg-slate-100 sm:inline-flex">My Account</a>
             <Link href="/account/sign-in" className="hidden rounded-lg px-3 py-2.5 text-sm font-semibold text-slate-600 transition hover:bg-slate-100 sm:inline-flex">Sign in</Link>
             <Link href="/account/register" className="rounded-lg bg-[var(--navy)] px-3.5 py-2.5 text-xs font-bold text-white transition hover:bg-[var(--navy-deep)] sm:px-4 sm:text-sm">Join Marketplace</Link>
             <button
@@ -76,7 +78,8 @@ export function MarketplaceHeader({ query = "" }: { query?: string }) {
                   {item.label}
                 </Link>
               ))}
-              <Link href="/account/sign-in" onClick={closeMobileMenu} className="mt-1 rounded-lg border-t border-slate-100 px-3 py-3 text-sm font-semibold text-slate-700 sm:hidden">Sign in</Link>
+              <a href={ACCOUNT_CENTER_URL} onClick={closeMobileMenu} className="mt-1 rounded-lg border-t border-slate-100 px-3 py-3 text-sm font-semibold text-slate-700">My Account</a>
+              <Link href="/account/sign-in" onClick={closeMobileMenu} className="rounded-lg px-3 py-3 text-sm font-semibold text-slate-700 sm:hidden">Sign in</Link>
             </div>
           </nav>
         )}
