@@ -8,7 +8,7 @@ const pending = read("../src/components/marketplace/marketplace-module-pending-p
 const accountHome = read("../src/components/marketplace/account-home.tsx");
 
 for (const dashboard of ["individual", "organization", "seller", "admin"]) {
-  assert.match(registry, new RegExp(`\\b${dashboard}: \\\\[`), `${dashboard} navigation registry must exist`);
+  assert.ok(registry.includes(`${dashboard}: [`), `${dashboard} navigation registry must exist`);
 }
 
 for (const permission of [
