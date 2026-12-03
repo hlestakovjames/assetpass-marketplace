@@ -304,3 +304,18 @@ Marketplace PR [#31](https://github.com/hlestakovjames/assetpass-marketplace/pul
 - `GET /api/v1/locations/countries/:countryCode/cities` — verified country-level cities without a region.
 
 The Marketplace search location dropdown consumes `GET /api/v1/locations/countries/KE/regions` through its same-origin `/api/v1/*` BFF; it does not maintain a second list of county/city values. The client accepts only verified records whose country code is `KE`. The dropdown includes loading, empty and unavailable states and does not silently substitute hard-coded locations. The selected region name currently filters the illustrative listing dataset by displayed location name; this does not make the dataset live or imply that Marketplace listing search is integrated. A later live listing-search contract should use the stable region ID and canonical listing location projection. City selection is not yet wired into the Marketplace search UI.
+
+## Authenticated four-experience navigation readiness
+
+The Marketplace frontend now reserves the authenticated route structure for Individual Participant, Organisation Participant, Seller / Listing Manager and Marketplace Administrator. This is navigation and destination scaffolding only; it does not change the public discovery contract or assert that listing/transaction APIs exist.
+
+- Individual Participant routes require the active Marketplace application entitlement returned by the shared identity service.
+- Organisation Participant routes require an effective Marketplace representative grant for the requested organisation ID.
+- Seller / Listing Manager routes remain hidden until the backend returns explicit resource-scoped listing capabilities. Seller capacity is delegated and is not a separate identity.
+- Marketplace Administrator routes require the exact Marketplace-scoped permission for each module. The frontend never infers this from Platform role names.
+- Pending destinations issue no speculative API calls and show no fabricated records or actions.
+- Unknown module slugs return not-found.
+
+The backend mainline currently does not expose Marketplace Administrator permission claims or seller/listing capability claims through the Marketplace identity response. The optional client fields are reserved for a future approved contract; until then the corresponding navigation is hidden and direct routes are denied. Do not add a frontend workaround that calls an unapproved endpoint or treats an App Platform permission as Marketplace authority.
+
+See [Navigation Readiness Architecture](../navigation-readiness-architecture.md) for the complete route inventory, readiness rules and integration boundaries.

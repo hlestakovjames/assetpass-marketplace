@@ -3,14 +3,15 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
-import { ArrowRight, LogOut, ShieldCheck, UserRound } from "lucide-react";
+import { ArrowRight, ShieldCheck, UserRound } from "lucide-react";
 import { useAuth } from "@/features/authentication/auth-provider";
 import { optInMarketplace, revokeMarketplace } from "@/features/authentication/auth-client";
 import { OrganizationMarketplaceAccess } from "@/components/marketplace/organization-marketplace-access";
+import { MarketplaceDashboardShell } from "@/components/marketplace/marketplace-dashboard-shell";
 
 export function AccountHome() {
   const router = useRouter();
-  const { user, status, logout, retrySessionRestore } = useAuth();
+  const { user, status, retrySessionRestore } = useAuth();
   const [busy, setBusy] = useState(false);
   const [acknowledgement, setAcknowledgement] = useState(false);
   const [marketplaceTermsAccepted, setMarketplaceTermsAccepted] = useState(false);
@@ -58,12 +59,6 @@ export function AccountHome() {
     }
   }
 
-  async function handleLogout() {
-    await logout();
-    router.replace("/account/sign-in");
-    router.refresh();
-  }
-
   if (status === "loading") {
     return <main className="grid min-h-screen place-items-center bg-[var(--surface)]"><p className="text-sm text-[var(--muted)]">Checking your AssetPass session…</p></main>;
   }
@@ -79,7 +74,8 @@ export function AccountHome() {
   const marketplaceActive = user.applicationEntitlements?.marketplace.active === true;
 
   return (
-    <main className="min-h-screen bg-[var(--surface)] px-5 py-12">
+    <MarketplaceDashboardShell dashboard="account">
+    <div className="min-h-screen bg-[var(--surface)] px-5 py-12">
       <div className="mx-auto max-w-3xl">
         <Link href="/" className="text-sm font-semibold text-[var(--muted)] hover:text-[var(--navy)]">← Back to Marketplace</Link>
         <div className="mt-8 rounded-3xl border border-[var(--line)] bg-white p-7 shadow-sm sm:p-9">
@@ -104,7 +100,7 @@ export function AccountHome() {
             </Link>
           </div>
           {error && <p role="alert" className="mt-5 rounded-xl border border-rose-200 bg-rose-50 p-3 text-sm text-rose-700">{error}</p>}
-          <section className="mt-7 rounded-2xl border border-[var(--line)] bg-[var(--surface)] p-5">
+          <section id="individual-participation" className="mt-7 rounded-2xl border border-[var(--line)] bg-[var(--surface)] p-5">
             <div className="flex flex-wrap items-start justify-between gap-3">
               <div>
                 <h2 className="text-base font-bold text-[var(--navy)]">Individual Marketplace participation</h2>
@@ -200,17 +196,18 @@ export function AccountHome() {
               </p>
             </section>
           )}
-          <OrganizationMarketplaceAccess organizations={(user.organizations ?? []) as Array<{
+          <div id="organisation-participation"><OrganizationMarketplaceAccess organizations={(user.organizations ?? []) as Array<{
             id: string; displayName: string; category: string; status: string; permissions: string[];
             roles?: Array<{ key: string; name: string }>;
-          }>} />
+          }>} /></div>
 
           <div className="mt-8 flex flex-wrap items-center justify-between gap-3 border-t border-[var(--line)] pt-6">
             <Link href="/" className="text-sm font-semibold text-[var(--teal-dark)] hover:underline">Continue exploring Marketplace</Link>
-            <button onClick={() => void handleLogout()} className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-rose-200 px-4 text-sm font-semibold text-rose-700 hover:bg-rose-50"><LogOut size={15}/> Sign out</button>
+            
           </div>
         </div>
       </div>
-    </main>
+    </div>
+    </MarketplaceDashboardShell>
   );
 }

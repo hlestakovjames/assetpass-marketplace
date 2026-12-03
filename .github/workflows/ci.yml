@@ -35,5 +35,7 @@ jobs:
         run: npm run lint
       - name: Build
         run: npm run build
+      - name: Verify four-experience navigation readiness
+        run: npm run test:navigation
       - name: Verify Marketplace BFF proxy security and session forwarding
         run: npm run test:proxy

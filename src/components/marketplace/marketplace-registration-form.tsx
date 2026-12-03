@@ -239,7 +239,7 @@ export function MarketplaceRegistrationForm() {
       });
       const payload = await readResponse(response);
       if (!response.ok) throw new Error(getError(payload, "Unable to submit Marketplace registration."));
-      setSuccess(typeof payload.message === "string" ? payload.message : "Your registration has been received and is awaiting internal review.");
+      setSuccess(typeof payload.message === "string" ? payload.message : "Your registration has been received. Verify your email address to activate Marketplace access; no separate routine administrator approval is required.");
     } catch (cause) {
       setError(cause instanceof Error ? cause.message : "Unable to submit Marketplace registration.");
     } finally {
@@ -304,7 +304,7 @@ export function MarketplaceRegistrationForm() {
         window.sessionStorage.setItem("assetpass.marketplace.organizationOnboarding.expiresAt", String(payload.onboardingSessionExpiresAt ?? ""));
       }
       setApplicationId(typeof payload.applicationId === "string" ? payload.applicationId : "");
-      setSuccess(typeof payload.message === "string" ? payload.message : "Your organisation application has been submitted for review.");
+      setSuccess(typeof payload.message === "string" ? payload.message : "Your organisation application has been received. The named representative must verify their email address before the application can be activated.");
     } catch (cause) {
       setError(cause instanceof Error ? cause.message : "Unable to submit the organisation application.");
     } finally {
@@ -334,8 +334,8 @@ export function MarketplaceRegistrationForm() {
         {mode === "organization" && (
           <div className="mt-5 rounded-2xl bg-[var(--surface)] p-4 text-sm leading-6 text-[var(--ink)]">
             {applicationId && <p className="font-semibold">Application reference: {applicationId}</p>}
-            <p className="mt-2">The application remains pending until the named representative verifies <strong>{organization.representativeEmail}</strong>. Verification moves it into the separate organisation review process; it does not certify legal existence or representative authority.</p>
-            <p className="mt-2">No personal account is created at this stage. After the organisation is approved, the representative can create or use a central AssetPass identity with this same email address. That account is activated by email verification, not by the organisation review decision.</p>
+            <p className="mt-2">The application remains pending until the named representative verifies <strong>{organization.representativeEmail}</strong>. Email verification completes the representative mailbox check. Any legal-existence or representative-authority assurance is a separate control and is not a generic account-activation approval gate.</p>
+            <p className="mt-2">No personal account is created at this stage. After verification, the representative can create or use a central AssetPass identity with this same email address. Organisation participation and representative authority remain separately governed.</p>
             <p className="mt-2">Use the restricted application session to upload the required representative-authority and registration/establishment evidence.</p>
             <button type="button" disabled={resendingVerification} onClick={async () => {
               setResendingVerification(true);
