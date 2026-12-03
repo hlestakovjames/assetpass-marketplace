@@ -6,6 +6,7 @@ import { useRouter } from "next/navigation";
 import { ArrowLeft, KeyRound } from "lucide-react";
 import { changePassword } from "@/features/authentication/auth-client";
 import { useAuth } from "@/features/authentication/auth-provider";
+import { MarketplaceDashboardShell } from "@/components/marketplace/marketplace-dashboard-shell";
 
 export function AccountSecurityForm() {
   const router = useRouter();
@@ -51,6 +52,7 @@ export function AccountSecurityForm() {
   }
 
   return (
+    <MarketplaceDashboardShell dashboard="account">
     <main className="grid min-h-screen place-items-center bg-[var(--surface)] px-5 py-12">
       <section className="w-full max-w-lg rounded-3xl border border-[var(--line)] bg-white p-8 shadow-sm">
         <Link href="/account" className="inline-flex items-center gap-2 text-sm font-semibold text-[var(--muted)] hover:text-[var(--navy)]"><ArrowLeft size={15}/> Back to account</Link>
@@ -74,5 +76,6 @@ export function AccountSecurityForm() {
         )}
       </section>
     </main>
+    </MarketplaceDashboardShell>
   );
 }
