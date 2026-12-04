@@ -71,6 +71,9 @@ export function AccountHome() {
 
   const marketplaceActive = user.applicationEntitlements?.marketplace?.active === true;
   const representations = user.marketplaceOrganizationRepresentations ?? [];
+  const canManageOrganizationParticipation = (user.organizations ?? []).some((organization) =>
+    organization.permissions?.includes("organization.marketplace.manage"),
+  );
 
   return (
     <MarketplaceDashboardShell dashboard="account">
@@ -174,13 +177,20 @@ export function AccountHome() {
                   No active organisation Marketplace representation is currently linked to your account.
                 </p>
               )}
-              <Link href="/participate/organisations" className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-[var(--teal-dark)] hover:underline">
-                Organisation participation guidance <ArrowRight size={14}/>
-              </Link>
+              <div className="mt-4 flex flex-wrap gap-4">
+                <Link href="/participate/organisations" className="inline-flex items-center gap-1 text-sm font-semibold text-[var(--teal-dark)] hover:underline">
+                  Organisation participation guidance <ArrowRight size={14}/>
+                </Link>
+                {canManageOrganizationParticipation && (
+                  <Link href="#organisation-management" className="inline-flex items-center gap-1 text-sm font-semibold text-[var(--teal-dark)] hover:underline">
+                    Manage organisation access <ArrowRight size={14}/>
+                  </Link>
+                )}
+              </div>
             </section>
           </div>
 
-          <div className="mt-6">
+          <div id="organisation-management" className="mt-6 scroll-mt-24">
             <OrganizationMarketplaceAccess organizations={(user.organizations ?? []) as Array<{
               id: string; displayName: string; category: string; status: string; permissions: string[];
               roles?: Array<{ key: string; name: string }>;
