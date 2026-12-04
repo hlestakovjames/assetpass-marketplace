@@ -71,8 +71,12 @@ export function AccountHome() {
 
   const marketplaceActive = user.applicationEntitlements?.marketplace?.active === true;
   const representations = user.marketplaceOrganizationRepresentations ?? [];
-  const canManageOrganizationParticipation = (user.organizations ?? []).some((organization) =>
-    organization.permissions?.includes("organization.marketplace.manage"),
+  const organizations = (user.organizations ?? []) as Array<{
+    id: string; displayName: string; category: string; status: string; permissions: string[];
+    roles?: Array<{ key: string; name: string }>;
+  }>;
+  const canManageOrganizationParticipation = organizations.some((organization) =>
+    organization.permissions.includes("organization.marketplace.manage"),
   );
 
   return (
@@ -191,10 +195,7 @@ export function AccountHome() {
           </div>
 
           <div id="organisation-management" className="mt-6 scroll-mt-24">
-            <OrganizationMarketplaceAccess organizations={(user.organizations ?? []) as Array<{
-              id: string; displayName: string; category: string; status: string; permissions: string[];
-              roles?: Array<{ key: string; name: string }>;
-            }>} />
+            <OrganizationMarketplaceAccess organizations={organizations} />
           </div>
 
           <div className="mt-7 flex flex-wrap items-center justify-between gap-3 border-t border-[var(--line)] pt-5">
