@@ -190,7 +190,7 @@ Integration is a separate future authorization and should proceed in reviewed in
 1. **Contract alignment:** backend/domain owners approve resource contracts, ownership, error format, versioning and data allowlists.
 2. **Environment and security design:** confirm development API origins, CORS, secrets handling, session mechanism, cookie/token policy and route protection. Do not commit secrets.
 3. **Public read-only discovery:** connect published listing/category/service/provider projections; preserve public access and remove/clearly isolate demo fixtures.
-4. **Identity context:** Phase 1 shared authentication/session client is now integrated on the Marketplace development branch through the same-origin BFF; complete live browser/session validation, then integrate action-specific actor and organization authority only after its policy is approved.
+4. **Identity context:** Phase 1 shared authentication, Marketplace registration, email verification and the same-origin BFF are integrated on Marketplace `main`. The owner has confirmed successful Marketplace verification-email delivery, activation and login. Continue cross-application session checks, then integrate action-specific actor and organisation authority only against approved contracts.
 5. **Organisation authority:** integrate organisation context and action-specific delegated authority outcomes.
 6. **Listing management:** add authorized listing commands with server-side validation, audit and publication safeguards.
 7. **Enquiries and offers:** implement participant-scoped commands and state transitions.
@@ -230,7 +230,7 @@ Acceptance checks for the future integration:
 
 The following require explicit agreement from the relevant platform owners:
 - canonical API base URL(s), endpoint paths and versioning;
-- action-specific actor, organization representation and delegated-authority response contracts (the shared Phase 1 authentication/session client and sign-in/sign-out code are already integrated; live validation remains outstanding);
+- action-specific actor, organisation representation and delegated-authority response contracts (shared Phase 1 authentication, registration and sign-in/sign-out are integrated; consequential organisation actions still require their own backend policy and contracts);
 - actor, organisation and delegated-authority response contracts;
 - exact permission matrix for listing, enquiry, offer and transaction actions;
 - public listing field/media allowlist and location precision;
@@ -241,30 +241,30 @@ The following require explicit agreement from the relevant platform owners:
 - evidence storage, access, audit and retention policy;
 - legal/compliance approval for any escrow, custody of funds or regulated settlement service.
 
-**Implementation gate:** Phase 1 shared authentication is implemented on `development/architecture-alignment` by Marketplace PR [#15](https://github.com/hlestakovjames/assetpass-marketplace/pull/15), using the backend identity contract through the same-origin BFF. The Vercel preview build for merge commit `d63e42470a93feb87d8651c2f3400a272841cfda` passed. The App and Marketplace integration branches remain separate from production `main`; this is not a production deployment or proof of live browser login. Live verification requires the exact Vercel `ASSET_PASS_BACKEND_ORIGIN`, `ASSET_PASS_PUBLIC_ORIGIN` and `NEXT_PUBLIC_ASSETPASS_APP_ORIGIN` values, plus backend `TRUSTED_ORIGINS` containing both exact App and Marketplace origins. The backend uses a trusted request Origin for password-reset email return links; otherwise it falls back to canonical `APP_ORIGIN`. Email delivery, cookie/CSRF behavior, refresh rotation, logout, password recovery and approval gating must be verified from both browser origins before Milestone 1. Marketplace listing, transaction, payment, agreement, fulfilment, organization representation and canonical asset integrations remain separate future work.
+**Implementation gate:** Phase 1 shared identity, Marketplace registration, verification and sign-in are integrated on Marketplace `main` and use the shared backend identity contract through the same-origin BFF. The owner has confirmed that production verification emails are delivered and that activation and login work. Production deployment configuration is in place; keep backend origins server-only and ensure backend `TRUSTED_ORIGINS` contains the exact App and Marketplace origins. The backend uses a trusted request Origin for password-reset email return links; otherwise it falls back to canonical `APP_ORIGIN`. Continue browser-level checks for session restoration, refresh rotation, logout, password recovery and cross-application host-only sessions. Marketplace listing, transaction, payment, agreement, fulfilment, organisation representation and canonical asset integrations remain separate future work.
 
 
 ## 11. Phase 1 shared authentication integration status
 
-Marketplace PR [#15](https://github.com/hlestakovjames/assetpass-marketplace/pull/15) merged into `development/architecture-alignment` at `d63e42470a93feb87d8651c2f3400a272841cfda`. The corresponding Vercel preview build passed. The App integration PR [#26](https://github.com/hlestakovjames/assetpass-app/pull/26) also merged into its development integration branch and its Vercel preview build passed. Backend password recovery and DBR-06 membership history are integrated on backend development; GitHub Actions passed 179 unit tests, 35 HTTP E2E tests and PostgreSQL migration/guard validation. The backend Vercel check is currently blocked by the account's build-rate-limit restriction.
+Marketplace shared authentication and registration are integrated in the current `main` branch. The historical development-branch PR and preview checkpoints are superseded by the current mainline; production email verification and Marketplace login have since been confirmed by the owner. This section records current behavior rather than treating the earlier preview as the production release gate.
 
 ### Shared identity behavior
 
-- Marketplace `/account/sign-in`, `/account/forgot-password`, `/reset-password`, `/account` and `/account/security` use the central AssetPass backend through the same-origin `/api/v1/*` BFF.
+- Marketplace `/sign-in`, `/account/register`, `/verify-email`, `/reset-password` and the Marketplace dashboard at `/account` use the central AssetPass backend through the same-origin `/api/v1/*` BFF. The legacy `/account/sign-in` route redirects to `/sign-in`; `/account/security` redirects to the standalone Account Center.
 - Access tokens remain in memory; refresh credentials use host-only HttpOnly cookies and CSRF protection. The App and Marketplace do not share browser cookies across origins; each has its own same-origin BFF session for the same central identity.
-- Marketplace registration redirects to the canonical App registration journey. Marketplace does not maintain a duplicate registration system.
-- The backend's existing eligibility rules apply equally to both origins: internal account approval is required; email verification remains non-blocking for early launch.
+- Marketplace provides its own registration journey while creating or linking the shared central identity. Individual registration grants Marketplace entitlement after email verification; organisation registration submits an account-free application and verifies the named representative's mailbox. App and Marketplace entitlements and browser sessions remain separate.
+- Email verification is required for individual and organisation registration. Successful mailbox verification is the routine activation gate; there is no second generic administrator approval. Legal-existence assurance, organisation membership and representative authority remain separate controls.
 - Password-reset email return links use the request Origin only when it exactly matches backend `TRUSTED_ORIGINS`; otherwise the backend uses canonical `APP_ORIGIN`.
 - Login does not establish Marketplace participant entitlement, seller authority, buyer authority or organization representation. Those are separate policy and authorization decisions.
 
-### Deployment configuration and acceptance still pending
+### Deployment configuration and remaining acceptance checks
 
-- Marketplace Vercel: `ASSET_PASS_BACKEND_ORIGIN`, `ASSET_PASS_PUBLIC_ORIGIN`, `NEXT_PUBLIC_ASSETPASS_APP_ORIGIN`.
-- App Vercel: `ASSET_PASS_BACKEND_ORIGIN`, `ASSET_PASS_PUBLIC_ORIGIN`.
-- Backend Vercel: `APP_ORIGIN` should be the canonical App origin; `TRUSTED_ORIGINS` must contain the exact App and Marketplace origins. Production origins must be HTTPS. Never hardcode the not-yet-selected custom domain.
-- Run browser-level login, session restoration, refresh rotation, logout/logout-all, CSRF rejection, forgot/reset password email delivery and account approval gating from both origins. Verify the reset link returns to the origin that requested it.
+- Production Marketplace configuration includes the server-only BFF backend origin, exact public Marketplace origin and canonical App/Account Center links.
 
-The code is integrated only on development branches at this stage. No production environment variables, migrations or deployments have been changed.
+- Backend `APP_ORIGIN` remains the canonical App origin; `TRUSTED_ORIGINS` must contain the exact App and Marketplace origins. Production origins must use HTTPS.
+- Remaining browser acceptance: session restoration, refresh rotation, logout, CSRF rejection, password recovery return-origin behavior and independent App/Marketplace host-only sessions.
+
+The earlier statement that this code existed only on development branches is obsolete. The shared identity and Marketplace registration foundation is now on `main`; production email verification, activation and Marketplace login have been owner-confirmed.
 
 ## 12. Public Marketplace commerce experience
 
