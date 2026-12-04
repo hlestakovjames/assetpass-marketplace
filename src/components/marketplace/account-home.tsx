@@ -76,7 +76,7 @@ export function AccountHome() {
     roles?: Array<{ key: string; name: string }>;
   }>;
   const canManageOrganizationParticipation = organizations.some((organization) =>
-    organization.permissions.includes("organization.marketplace.manage"),
+    organization.permissions?.includes("organization.marketplace.manage") === true,
   );
 
   return (
