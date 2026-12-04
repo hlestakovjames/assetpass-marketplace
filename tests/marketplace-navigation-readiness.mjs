@@ -41,7 +41,7 @@ assert.match(pending, /Integration pending/, "Pending destinations must be clear
 assert.doesNotMatch(pending, /apiFetch|fetch\(/, "Pending destinations must not call unimplemented APIs");
 assert.match(accountHome, /id="individual-participation"/, "Account shell must expose the individual participation anchor");
 assert.match(accountHome, /id="organisation-participation"/, "Account shell must expose the organisation participation anchor");
-assert.match(accountCenterConfig, /account\.assetpass\.nexushubgroup\.co\.ke/, "Account Center must use the canonical proposed origin by default");
+assert.match(accountCenterConfig, /account\.assetpass\.nexushubgroup\.co\.ke/, "Account Center must use the canonical origin by default");
 assert.match(registry, /entry\("overview", "Marketplace dashboard", "Marketplace", "\/account"/, "The account navigation must describe the Marketplace dashboard");
 assert.match(registry, /entry\("my-account", "My Account", "Account", ACCOUNT_CENTER_URL/, "Marketplace account navigation must link to Account Center");
 assert.match(accountHome, /Your Marketplace/, "The /account route must present a Marketplace dashboard");
