@@ -47,6 +47,8 @@ assert.match(registry, /entry\("my-account", "My Account", "Account", ACCOUNT_CE
 assert.match(accountHome, /Your Marketplace/, "The /account route must present a Marketplace dashboard");
 assert.match(accountHome, /Individual participation/, "Marketplace dashboard must retain individual participation controls");
 assert.match(accountHome, /Organisation access/, "Marketplace dashboard must retain organisation representation information");
+assert.match(accountHome, /id="organisation-management"/, "Marketplace dashboard must provide a dedicated organisation management anchor");
+assert.match(accountHome, /Manage organisation access/, "Users with the required permission must have a direct path to organisation management");
 assert.doesNotMatch(accountHome, /ACCOUNT_CENTER_URL|Account identity|Profile, password and sessions|AssetPass App access/, "Marketplace dashboard must not duplicate central account or App management");
 assert.match(accountHome, /router\.replace\("\/sign-in"\)/, "Marketplace dashboard must redirect unauthenticated users to the canonical sign-in route");
 assert.match(dashboardShell, /router\.replace\("\/sign-in"\)/, "Dashboard shell must use the canonical sign-in route");
