@@ -44,6 +44,12 @@ assert.match(registry, /entry\("my-account", "My Account", "Account", ACCOUNT_CE
 assert.match(accountHome, /href=\{ACCOUNT_CENTER_URL\}/, "Marketplace account overview must link central account management externally");
 assert.match(dashboardShell, /href=\{ACCOUNT_CENTER_URL\}/, "Authenticated Marketplace dashboards must expose My Account");
 assert.match(publicHeader, /href=\{ACCOUNT_CENTER_URL\}/, "Public Marketplace navigation must expose My Account");
+const signInRoute = read("../src/app/sign-in/page.tsx");
+const legacySignInRoute = read("../src/app/account/sign-in/page.tsx");
+assert.match(signInRoute, /AccountPage mode="sign-in"/, "Marketplace sign-in must remain on the Marketplace origin to establish its host-only session");
+assert.match(publicHeader, /href="\/sign-in"/, "Public Marketplace sign-in links must use the clean /sign-in route");
+assert.doesNotMatch(publicHeader, /\/account\/sign-in/, "Public Marketplace navigation must not expose the legacy account sign-in URL");
+assert.match(legacySignInRoute, /permanentRedirect\("\/sign-in"\)/, "The legacy /account/sign-in route must permanently redirect to /sign-in");
 assert.doesNotMatch(registry, /\/account\/security/, "Marketplace must not retain a duplicate central security destination");
 assert.match(legacySecurityRoute, /redirect\(ACCOUNT_CENTER_URL\)/, "legacy Marketplace security route must redirect to Account Center");
 assert.equal(existsSync(new URL("../src/components/marketplace/account-security-form.tsx", import.meta.url)), false, "duplicate Marketplace password editor must be removed");
