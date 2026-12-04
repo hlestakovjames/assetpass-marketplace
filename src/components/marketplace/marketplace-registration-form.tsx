@@ -351,7 +351,7 @@ export function MarketplaceRegistrationForm() {
           {mode === "organization" ? (
             <Link href="/account/organization-application" className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-[var(--teal)] px-5 text-sm font-bold text-white">View application status <ArrowRight size={15}/></Link>
           ) : (
-            <Link href="/account/sign-in" className="inline-flex min-h-11 items-center rounded-xl bg-[var(--surface)] px-5 text-sm font-semibold text-[var(--navy)]">Continue to sign in after verification</Link>
+            <Link href="/sign-in" className="inline-flex min-h-11 items-center rounded-xl bg-[var(--surface)] px-5 text-sm font-semibold text-[var(--navy)]">Continue to sign in after verification</Link>
           )}
           <Link href="/" className="inline-flex min-h-11 items-center rounded-xl border border-[var(--line)] px-5 text-sm font-semibold text-[var(--navy)]">Continue exploring</Link>
         </div>
@@ -458,7 +458,7 @@ export function MarketplaceRegistrationForm() {
         </form>
       )}
 
-      <p className="muted mt-7 border-t border-[var(--line)] pt-5 text-center text-sm">Already have an AssetPass identity? <Link href="/account/sign-in" className="font-bold text-[var(--teal-dark)] hover:underline">Sign in</Link></p>
+      <p className="muted mt-7 border-t border-[var(--line)] pt-5 text-center text-sm">Already have an AssetPass identity? <Link href="/sign-in" className="font-bold text-[var(--teal-dark)] hover:underline">Sign in</Link></p>
     </section>
   );
 }
