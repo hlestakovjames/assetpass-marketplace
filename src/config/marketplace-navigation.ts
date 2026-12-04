@@ -96,7 +96,7 @@ export const MARKETPLACE_NAVIGATION: Record<Exclude<MarketplaceDashboard, "accou
 };
 
 export const ACCOUNT_NAVIGATION: readonly MarketplaceNavigationItem[] = [
-  entry("overview", "Account overview", "Account", "/account", "implemented", "Central AssetPass identity and Marketplace participation controls."),
+  entry("overview", "Marketplace dashboard", "Marketplace", "/account", "implemented", "Manage your Marketplace participation and organisation representation."),
   entry("my-account", "My Account", "Account", ACCOUNT_CENTER_URL, "implemented", "Manage your central AssetPass identity and security in Account Center."),
   entry("individual-participation", "Individual participation", "Participation", "/account#individual-participation", "implemented", "Manage individual Marketplace consent and entitlement."),
   entry("organisation-participation", "Organisation participation", "Participation", "/account#organisation-participation", "implemented", "Manage organisation participation and representative controls where authorized."),

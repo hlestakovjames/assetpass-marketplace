@@ -49,7 +49,7 @@ try {
     upstream.listen(upstreamPort, "127.0.0.1", resolve);
   });
 
-  app = spawn("npm", ["run", "dev", "--", "--hostname", "127.0.0.1", "--port", String(appPort)], {
+  app = spawn(process.execPath, ["node_modules/next/dist/bin/next", "dev", "--hostname", "127.0.0.1", "--port", String(appPort)], {
     env: {
       ...process.env,
       NODE_ENV: "development",

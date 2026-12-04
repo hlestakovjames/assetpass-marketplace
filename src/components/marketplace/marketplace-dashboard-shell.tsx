@@ -81,7 +81,7 @@ export function MarketplaceDashboardShell({
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   useEffect(() => {
-    if (status === "unauthenticated") router.replace("/account/sign-in");
+    if (status === "unauthenticated") router.replace("/sign-in");
   }, [status, router]);
 
   const representation = dashboard === "organization"
@@ -97,7 +97,7 @@ export function MarketplaceDashboardShell({
     try {
       await logout();
     } finally {
-      router.replace("/account/sign-in");
+      router.replace("/sign-in");
       router.refresh();
     }
   }
@@ -107,7 +107,7 @@ export function MarketplaceDashboardShell({
   }
 
   if (status === "error") {
-    return <main className="grid min-h-screen place-items-center bg-[var(--surface)] px-5"><section className="max-w-md rounded-2xl border border-[var(--line)] bg-white p-7"><h1 className="text-lg font-bold text-[var(--navy)]">Unable to restore your session</h1><p className="muted mt-2 text-sm">Sign in again to continue to your Marketplace account.</p><Link href="/account/sign-in" className="mt-5 inline-flex min-h-11 items-center rounded-xl bg-[var(--teal)] px-5 text-sm font-bold text-white">Sign in</Link></section></main>;
+    return <main className="grid min-h-screen place-items-center bg-[var(--surface)] px-5"><section className="max-w-md rounded-2xl border border-[var(--line)] bg-white p-7"><h1 className="text-lg font-bold text-[var(--navy)]">Unable to restore your session</h1><p className="muted mt-2 text-sm">Sign in again to continue to your Marketplace account.</p><Link href="/sign-in" className="mt-5 inline-flex min-h-11 items-center rounded-xl bg-[var(--teal)] px-5 text-sm font-bold text-white">Sign in</Link></section></main>;
   }
 
   if (status === "unauthenticated" || !user) return null;
