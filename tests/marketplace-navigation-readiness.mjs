@@ -40,8 +40,15 @@ assert.doesNotMatch(pending, /apiFetch|fetch\(/, "Pending destinations must not 
 assert.match(accountHome, /id="individual-participation"/, "Account shell must expose the individual participation anchor");
 assert.match(accountHome, /id="organisation-participation"/, "Account shell must expose the organisation participation anchor");
 assert.match(accountCenterConfig, /account\.assetpass\.nexushubgroup\.co\.ke/, "Account Center must use the canonical proposed origin by default");
+assert.match(registry, /entry\("overview", "Marketplace dashboard", "Marketplace", "\/account"/, "The account navigation must describe the Marketplace dashboard");
 assert.match(registry, /entry\("my-account", "My Account", "Account", ACCOUNT_CENTER_URL/, "Marketplace account navigation must link to Account Center");
-assert.match(accountHome, /href=\{ACCOUNT_CENTER_URL\}/, "Marketplace account overview must link central account management externally");
+assert.match(accountHome, /Your Marketplace/, "The /account route must present a Marketplace dashboard");
+assert.match(accountHome, /Individual participation/, "Marketplace dashboard must retain individual participation controls");
+assert.match(accountHome, /Organisation access/, "Marketplace dashboard must retain organisation representation information");
+assert.doesNotMatch(accountHome, /ACCOUNT_CENTER_URL|Account identity|Profile, password and sessions|AssetPass App access/, "Marketplace dashboard must not duplicate central account or App management");
+assert.match(accountHome, /router\.replace\("\/sign-in"\)/, "Marketplace dashboard must redirect unauthenticated users to the canonical sign-in route");
+assert.match(dashboardShell, /router\.replace\("\/sign-in"\)/, "Dashboard shell must use the canonical sign-in route");
+assert.doesNotMatch(dashboardShell, /\/account\/sign-in/, "Dashboard shell must not generate legacy sign-in links");
 assert.match(dashboardShell, /href=\{ACCOUNT_CENTER_URL\}/, "Authenticated Marketplace dashboards must expose My Account");
 assert.match(publicHeader, /href=\{ACCOUNT_CENTER_URL\}/, "Public Marketplace navigation must expose My Account");
 const signInRoute = read("../src/app/sign-in/page.tsx");
