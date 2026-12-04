@@ -44,7 +44,7 @@ The Marketplace CI also runs `npm run test:proxy`, which starts the Next.js BFF 
 
 Marketplace sign-in at `/sign-in`, session restoration, refresh and logout use the shared AssetPass backend identity contract through the same-origin BFF. The Marketplace retains its own host-only browser session for the same central AssetPass identity; it does not share cookies with the App or Account Center origins. Central profile, password, security and session management belong exclusively to the standalone Account Center. The Marketplace dashboard at `/account` contains Marketplace-specific participation and organisation-representation controls; `My Account` opens the separate Account Center. Marketplace provides its own registration journey while creating or linking only the shared central identity: individual registration grants the Marketplace entitlement and requires mailbox verification before protected account access; organisation registration is account-free and submits an organisation application with separate representative mailbox verification. Existing AssetPass identities should sign in and explicitly opt into Marketplace rather than create a duplicate identity. Public discovery remains available without signing in. Cross-application browser validation against the deployed backend remains a release gate.
 
-The About and Help Centre pages describe the product's current purpose and preview status. Terms and Privacy are explicitly interim informational pages, not final legally reviewed documents. Final legal terms, privacy disclosures, data-controller contact details and operational support processes must be approved before live services or personal-data processing begin.
+The About and Help Centre pages describe the product's current purpose and preview status. Terms and Privacy are explicitly interim informational pages, not final legally reviewed documents. Final legal terms, privacy disclosures, data-controller contact details and operational support processes remain outstanding compliance actions. Keep live Marketplace transactions and any additional processing gated until the required legal and operational approvals are complete; the existing registration and verification journey already processes personal data and must remain covered by appropriate notices and safeguards.
 
 ## Important implementation boundaries
 
@@ -82,7 +82,7 @@ Marketplace uses the shared central AssetPass identity. Individual registration 
 
 Existing unverified accounts are not forcibly locked out before their separate impact review.
 
-## Phase 1 Marketplace registration and verification — in development
+## Phase 1 Marketplace registration and verification — integrated
 
 The current registration journey is implemented in this repository's Marketplace registration form and uses the shared backend identity and organisation-onboarding services.
 
@@ -94,13 +94,9 @@ The current registration journey is implemented in this repository's Marketplace
 
 The backend requires the exact Marketplace origin in `TRUSTED_ORIGINS`; configure `MARKETPLACE_ORIGIN` when more than one non-App origin is trusted. Production sender/domain configuration is in place and the owner has confirmed successful verification-email delivery and activation. Continue to treat any unverified cross-application browser journeys as release checks.
 
-## Phase 1 participant entitlement controls — in development
+## Marketplace participation controls — integrated
 
-Draft integration: [PR #17](https://github.com/hlestakovjames/assetpass-marketplace/pull/17), dependent on backend [PR #25](https://github.com/hlestakovjames/assetpass-backend/pull/25).
-
-The authenticated Marketplace account page distinguishes successful central AssetPass authentication from individual Marketplace participant entitlement. It offers an explicit opt-in acknowledgement and a separate opt-out action, and displays current organisation representation grants independently. Public discovery remains accessible without authentication. Client state is presentation only; participant and represented-organisation authorization remain backend-enforced.
-
-Marketplace typecheck, lint, build and Vercel preview checks passed for the current feature branch. The capability is not yet merged to the shared integration branch or deployed as an enabled production feature.
+The Marketplace dashboard at `/account` distinguishes successful authentication from individual Marketplace entitlement. It requires explicit terms acceptance and a participation acknowledgement before individual opt-in, provides a separate opt-out action, and displays current organisation representation grants. Users whose organisation permissions allow it can manage organisation participation and representative grants through the dedicated controls. Public discovery remains available without authentication. Client state is presentation only; participant and represented-organisation authorization remain backend-enforced. These capabilities are present in Marketplace mainline; production verification of every organisation representative and revocation scenario remains a release-test responsibility.
 
 
 ## Marketplace shopping experience
