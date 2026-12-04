@@ -23,7 +23,7 @@ export function AccountPage({ mode }: { mode: "sign-in" | "register" }) {
           <h1 className="mt-3 text-2xl font-extrabold text-[var(--navy)]">Create your AssetPass identity</h1>
           <p className="muted mt-3 text-sm leading-6">Registration is managed through the authenticated AssetPass application so that individual and organisation onboarding use one complete, consistent process.</p>
           <a href={process.env.NEXT_PUBLIC_ASSETPASS_APP_ORIGIN ? `${process.env.NEXT_PUBLIC_ASSETPASS_APP_ORIGIN.replace(/\/$/, "")}/register` : "https://assetpass-app.vercel.app/register"} className="mt-7 flex min-h-12 items-center justify-center gap-2 rounded-xl bg-[var(--teal)] px-5 py-3 text-sm font-bold text-white hover:bg-[var(--teal-dark)]">Continue to AssetPass registration <ArrowRight size={16}/></a>
-          <Link href="/account/sign-in" className="mt-5 block text-center text-sm font-semibold text-[var(--muted)] hover:text-[var(--navy)]">Already registered? Sign in</Link>
+          <Link href="/sign-in" className="mt-5 block text-center text-sm font-semibold text-[var(--muted)] hover:text-[var(--navy)]">Already registered? Sign in</Link>
         </section>
       </main>
     );
