@@ -1,6 +1,6 @@
 # Marketplace navigation readiness architecture
 
-**Status:** Navigation and destination foundation under review  
+**Status:** Navigation and reserved-destination foundation implemented on Marketplace `main`; operational modules remain gated or pending  
 **Scope:** Authenticated Marketplace navigation for Individual Participant, Organisation Participant, Seller / Listing Manager and Marketplace Administrator  
 **Excluded:** Redesign of public Marketplace discovery, listing/transaction business logic, backend permission grants, database changes and production deployment.
 
@@ -33,9 +33,9 @@ The shared `MarketplaceDashboardShell` renders the same registry on desktop and 
 | Individual Participant | Requires backend-resolved `applicationEntitlements.marketplace.active`. |
 | Organisation Participant | Requires an effective `marketplaceOrganizationRepresentations` entry for the exact organisation ID. Organisation membership alone is insufficient. |
 | Seller / Listing Manager | Requires a non-empty backend-resolved `marketplaceListingCapabilities` claim. This claim is not currently returned by the Marketplace mainline identity contract, so the experience remains hidden and direct routes are blocked. |
-| Marketplace Administrator | Requires the exact `marketplacePermissions` claim for the requested module. The permission catalogue is defined by backend Part 3; Marketplace Administrator appointments are defined by backend Part 4. These backend PRs are not merged into backend mainline at this checkpoint, and the Marketplace mainline identity response does not yet provide this claim. The admin navigation therefore remains hidden and direct routes are blocked. |
+| Marketplace Administrator | Requires the exact `marketplacePermissions` claim for the requested module. Backend `main` contains the Marketplace permission scope/catalogue, appointment/permission entities, management controller and exact-permission guard. The current backend identity-resolution response does not expose `marketplacePermissions`, so navigation remains hidden and direct routes are blocked. Backend PRs #53/#56 remain open branches requiring reconciliation against the existing mainline foundations; App management UI PR #53 remains open. |
 
-The optional `marketplacePermissions` and `marketplaceListingCapabilities` properties in the Marketplace client type are forward-compatible claim slots only. The frontend does not infer Marketplace authority from `platformRoles`, `platformPermissions`, organisation role labels, membership or account status. No unknown endpoint is called to populate these fields.
+The optional `marketplacePermissions` and `marketplaceListingCapabilities` properties in the Marketplace client type are forward-compatible claim slots only. The current backend `/auth/me` response does not populate these claims. The frontend does not infer Marketplace authority from `platformRoles`, `platformPermissions`, organisation role labels, membership or account status. No unknown endpoint is called to populate these fields.
 
 For Marketplace Administrator modules, navigation is filtered by the exact registered keys from backend Part 3:
 - `marketplace.overview.view`

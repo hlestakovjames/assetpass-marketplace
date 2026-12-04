@@ -1,6 +1,6 @@
 # Marketplace frontend integration preparation
 
-**Status:** Phase 1 shared authentication is integrated in the Marketplace codebase; the read-only backend location-reference integration is implemented and merged. Live Marketplace listing/domain integration remains preparation only.
+**Status:** Phase 1 shared authentication, Marketplace-native registration and read-only location-reference integration are present on Marketplace/backend main. Live listing/transaction domain integration remains preparation only.
 
 This document defines the boundary between the standalone AssetPass Marketplace frontend and the wider AssetPass platform. Proposed Marketplace-domain contracts remain proposals for review with the owning backend/domain teams. Existing shared-platform contracts are identified explicitly where already implemented; in particular, the read-only Locations endpoints documented in Section 12 are existing backend routes consumed by the Marketplace location filter.
 
@@ -64,18 +64,20 @@ An authenticated person does not need to activate a separate Individual Workspac
 
 ### Phase 1 — shared authentication integration
 
-The Marketplace sign-in experience must authenticate against the same AssetPass backend identity service used by the authenticated App. It must not create a separate Marketplace user table, password store or independent credential system.
+The Marketplace sign-in and registration experiences use the same AssetPass backend identity service as the authenticated App. Marketplace has its own product-specific registration UI, but it does not create a separate Marketplace user table, password store or independent credential system.
 
 - Public Marketplace discovery remains available without signing in.
 - Protected participant actions require a valid authenticated session and the relevant Marketplace entitlement/permission.
 - Marketplace sign-in uses the shared backend login, CSRF bootstrap, refresh, logout and current-identity contracts.
-- Marketplace registration links to the canonical AssetPass App registration journey. Do not maintain a reduced duplicate registration form in Marketplace.
+- Marketplace owns its registration presentation at `/account/register` and its organisation-application/status journey. The backend derives App versus Marketplace registration source from the validated browser Origin; the client cannot choose the channel.
+- Marketplace individual registration creates or links the same central identity and grants Marketplace access under the Marketplace policy; it does not silently grant App entitlement.
+- Organisation-first Marketplace application remains account-free during application submission. Representative mailbox verification, organisation review, evidence assessment, approval and later account claim/linking are separate controls. Mailbox verification is not legal-entity or representative-authority verification.
 - The Marketplace Next.js server exposes a same-origin BFF proxy for the approved `/api/v1/*` backend contract. The BFF validates the exact public origin and forwards it to the backend trusted-origin guard.
 - Refresh cookies remain host-only, HttpOnly, Secure in production, SameSite=Lax and scoped to the auth path. The App and Marketplace have independent session families for the same central identity; this does not claim cross-application single sign-on.
 - Access tokens remain in memory. Refresh tokens are never written to browser storage.
 - Password recovery and signed-in password change use the shared backend account-security service and cannot bypass account approval/status.
 
-The detailed BFF, cookie, CSRF, session and environment contract is maintained in the [Shared Browser Authentication Architecture](https://github.com/hlestakovjames/assetpass-docs/blob/development/architecture-alignment/identity/shared-browser-authentication-architecture.md).
+The detailed BFF, cookie, CSRF, session and environment contract is maintained in the [Shared Browser Authentication Architecture](https://github.com/hlestakovjames/assetpass-docs/blob/main/identity/shared-browser-authentication-architecture.md).
 
 ### Organisation context
 
