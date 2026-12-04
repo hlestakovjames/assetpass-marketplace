@@ -79,7 +79,7 @@ export function MarketplaceHeader({ query = "" }: { query?: string }) {
                 </Link>
               ))}
               <a href={ACCOUNT_CENTER_URL} onClick={closeMobileMenu} className="mt-1 rounded-lg border-t border-slate-100 px-3 py-3 text-sm font-semibold text-slate-700">My Account</a>
-              <Link href="/account/sign-in" onClick={closeMobileMenu} className="rounded-lg px-3 py-3 text-sm font-semibold text-slate-700 sm:hidden">Sign in</Link>
+              <Link href="/sign-in" onClick={closeMobileMenu} className="rounded-lg px-3 py-3 text-sm font-semibold text-slate-700 sm:hidden">Sign in</Link>
             </div>
           </nav>
         )}
