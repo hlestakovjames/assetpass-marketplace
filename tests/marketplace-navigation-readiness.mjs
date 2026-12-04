@@ -12,6 +12,9 @@ const publicHeader = read("../src/components/marketplace/marketplace-header.tsx"
 const legacySecurityRoute = read("../src/app/account/security/page.tsx");
 const registrationForm = read("../src/components/marketplace/marketplace-registration-form.tsx");
 const accountPage = read("../src/components/marketplace/account-page.tsx");
+const organizationApplicationStatus = read("../src/components/marketplace/organization-application-status.tsx");
+const privacyPage = read("../src/app/privacy/page.tsx");
+const termsPage = read("../src/app/terms/page.tsx");
 
 for (const dashboard of ["individual", "organization", "seller", "admin"]) {
   assert.ok(registry.includes(`${dashboard}: [`), `${dashboard} navigation registry must exist`);
@@ -65,6 +68,11 @@ assert.doesNotMatch(registrationForm, /href="\/account\/sign-in"/, "Registration
 assert.match(registrationForm, /href="\/sign-in"/, "Registration journeys must provide the canonical Marketplace sign-in route");
 assert.match(accountPage, /https:\/\/app\.assetpass\.nexushubgroup\.co\.ke\/register/, "Registration fallback must use the canonical App origin");
 assert.doesNotMatch(accountPage, /assetpass-app\.vercel\.app/, "Public registration links must not fall back to the retired Vercel hostname");
+assert.doesNotMatch(organizationApplicationStatus, /Email verification is optional|If the organisation is approved/, "Organisation onboarding must not describe mailbox verification as optional or imply a generic approval gate");
+assert.match(organizationApplicationStatus, /must verify this email address/, "Organisation application status must require representative mailbox verification");
+assert.doesNotMatch(privacyPage, /pending internal review until approved/, "Privacy notice must not describe the superseded generic approval gate");
+assert.match(termsPage, /required email verification/, "Marketplace terms must describe the required email verification activation gate");
+assert.doesNotMatch(termsPage, /email verification is optional|pending internal Platform Administration review/, "Marketplace terms must not describe the superseded activation policy");
 assert.doesNotMatch(registry, /\/account\/security/, "Marketplace must not retain a duplicate central security destination");
 assert.match(legacySecurityRoute, /redirect\(ACCOUNT_CENTER_URL\)/, "legacy Marketplace security route must redirect to Account Center");
 assert.equal(existsSync(new URL("../src/components/marketplace/account-security-form.tsx", import.meta.url)), false, "duplicate Marketplace password editor must be removed");
