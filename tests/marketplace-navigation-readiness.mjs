@@ -10,6 +10,8 @@ const accountCenterConfig = read("../src/config/account-center.ts");
 const dashboardShell = read("../src/components/marketplace/marketplace-dashboard-shell.tsx");
 const publicHeader = read("../src/components/marketplace/marketplace-header.tsx");
 const legacySecurityRoute = read("../src/app/account/security/page.tsx");
+const registrationForm = read("../src/components/marketplace/marketplace-registration-form.tsx");
+const accountPage = read("../src/components/marketplace/account-page.tsx");
 
 for (const dashboard of ["individual", "organization", "seller", "admin"]) {
   assert.ok(registry.includes(`${dashboard}: [`), `${dashboard} navigation registry must exist`);
@@ -57,6 +59,10 @@ assert.match(signInRoute, /AccountPage mode="sign-in"/, "Marketplace sign-in mus
 assert.match(publicHeader, /href="\/sign-in"/, "Public Marketplace sign-in links must use the clean /sign-in route");
 assert.doesNotMatch(publicHeader, /\/account\/sign-in/, "Public Marketplace navigation must not expose the legacy account sign-in URL");
 assert.match(legacySignInRoute, /permanentRedirect\("\/sign-in"\)/, "The legacy /account/sign-in route must permanently redirect to /sign-in");
+assert.doesNotMatch(registrationForm, /href="\/account\/sign-in"/, "Registration journeys must link directly to canonical /sign-in");
+assert.match(registrationForm, /href="\/sign-in"/, "Registration journeys must provide the canonical Marketplace sign-in route");
+assert.match(accountPage, /https:\/\/app\.assetpass\.nexushubgroup\.co\.ke\/register/, "Registration fallback must use the canonical App origin");
+assert.doesNotMatch(accountPage, /assetpass-app\.vercel\.app/, "Public registration links must not fall back to the retired Vercel hostname");
 assert.doesNotMatch(registry, /\/account\/security/, "Marketplace must not retain a duplicate central security destination");
 assert.match(legacySecurityRoute, /redirect\(ACCOUNT_CENTER_URL\)/, "legacy Marketplace security route must redirect to Account Center");
 assert.equal(existsSync(new URL("../src/components/marketplace/account-security-form.tsx", import.meta.url)), false, "duplicate Marketplace password editor must be removed");
