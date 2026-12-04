@@ -230,7 +230,7 @@ export function OrganizationApplicationStatus() {
               </div>
             )}
           </section>
-          <p className="text-xs leading-5 text-[var(--muted)]">The named representative must verify this email address to complete the mailbox check and allow the organisation application to proceed through its activation path. Email verification confirms control of the mailbox; it does not certify the organisation's legal existence or the representative's authority. This application session does not grant App access or representative authority.</p>
+          <p className="text-xs leading-5 text-[var(--muted)]">The named representative must verify this email address to complete the mailbox check and allow the organisation application to proceed through its activation path. Email verification confirms control of the mailbox; it does not certify the organisation&apos;s legal existence or the representative&apos;s authority. This application session does not grant App access or representative authority.</p>
         </div>
       )}
       <button type="button" onClick={() => void load()} disabled={loading} className="mt-6 inline-flex min-h-11 items-center gap-2 rounded-xl border border-[var(--line)] px-4 text-sm font-semibold text-[var(--navy)] disabled:opacity-50"><RefreshCw size={15}/> Refresh status</button>
