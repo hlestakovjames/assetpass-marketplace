@@ -107,7 +107,7 @@ The current featured assets and listing details are explicitly illustrative inte
 
 ## Four-experience dashboard navigation readiness
 
-The authenticated Marketplace now has a central route catalogue at `src/config/marketplace-navigation.ts` for Individual Participant, Organisation Participant, Seller / Listing Manager and Marketplace Administrator, plus the shared account area. The authenticated `MarketplaceDashboardShell` provides responsive desktop navigation and a mobile drawer. The public shopping/discovery header and its mobile category navigation remain unchanged.
+The authenticated Marketplace now has a central route catalogue at `src/config/marketplace-navigation.ts` for Individual Participant, Organisation Participant, Seller / Listing Manager and Marketplace Administrator, plus the Marketplace dashboard and its outbound Account Center link. The authenticated `MarketplaceDashboardShell` provides responsive desktop navigation and a mobile drawer. The public shopping/discovery header and its mobile category navigation remain unchanged.
 
 The route catalogue is structural readiness, not operational feature delivery:
 - Individual Participant navigation requires the backend-resolved active Marketplace entitlement.
