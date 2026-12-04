@@ -21,7 +21,7 @@ Marketplace remains a separate application and domain. The AssetPass App continu
 
 ## 3. Navigation source of truth
 
-`src/config/marketplace-navigation.ts` defines the route catalogue for all four experiences and the shared account area. Each entry records a stable module key, label, group, route, readiness, summary and (where already defined) exact Marketplace permission key.
+`src/config/marketplace-navigation.ts` defines the route catalogue for all four experiences and the shared Marketplace dashboard. The `/account` route owns Marketplace participation and organisation-representation controls; central profile, password, security and session management belong exclusively to the standalone Account Center, reached through the `My Account` link. Each entry records a stable module key, label, group, route, readiness, summary and (where already defined) exact Marketplace permission key.
 
 The shared `MarketplaceDashboardShell` renders the same registry on desktop and mobile. The public `MarketplaceHeader` remains responsible for public discovery navigation.
 
@@ -29,7 +29,7 @@ The shared `MarketplaceDashboardShell` renders the same registry on desktop and 
 
 | Experience | Navigation visibility / route gate |
 |---|---|
-| Account | Any authenticated central AssetPass identity; retains existing account security and participation controls. |
+| Marketplace dashboard | Any authenticated AssetPass identity; exposes Marketplace-specific individual participation and organisation representation. Central profile, password, security and session management are handled only by the standalone Account Center. |
 | Individual Participant | Requires backend-resolved `applicationEntitlements.marketplace.active`. |
 | Organisation Participant | Requires an effective `marketplaceOrganizationRepresentations` entry for the exact organisation ID. Organisation membership alone is insufficient. |
 | Seller / Listing Manager | Requires a non-empty backend-resolved `marketplaceListingCapabilities` claim. This claim is not currently returned by the Marketplace mainline identity contract, so the experience remains hidden and direct routes are blocked. |
@@ -54,7 +54,7 @@ The audit and notification destinations remain reserved but hidden until their e
 
 | State | Navigation | Destination |
 |---|---|---|
-| Implemented | Link is interactive | Existing public discovery or account/security/participation behavior only |
+| Implemented | Link is interactive | Existing public discovery or Marketplace-specific participation and organisation-representation behavior only; central account management opens the standalone Account Center. |
 | Pending | Visible as a non-interactive “Planned” item only when the user has the parent experience's required entitlement/capability | Static integration-pending page with no records or simulated actions |
 | Unauthorized | Hidden or blocked based on backend-resolved entitlement, representation or exact permission | No protected child data-loading |
 
@@ -116,6 +116,8 @@ The current backend mainline does not provide the listing/offer/transaction APIs
 - [ ] Admin access requires the exact Marketplace permission for each module.
 - [ ] Pending entries are non-interactive and reserved routes show no fabricated data/actions.
 - [ ] Unknown slugs return not-found.
-- [ ] Account overview, Marketplace opt-in/opt-out, organisation participation controls and account security remain intact.
+- [ ] `/account` is a Marketplace dashboard and contains no duplicate central profile, password, security, session or App-access management.
+- [ ] Marketplace opt-in/opt-out and organisation participation controls remain available from `/account`.
+- [ ] `My Account` links to the standalone Account Center from the authenticated Marketplace shell.
 - [ ] README and integration documentation describe the implementation boundary accurately.
 - [ ] Typecheck, lint, production build, navigation contract test and BFF proxy security test pass.
