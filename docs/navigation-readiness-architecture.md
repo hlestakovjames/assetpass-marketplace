@@ -1,6 +1,6 @@
 # Marketplace navigation readiness architecture
 
-**Status:** Navigation and destination foundation under review  
+**Status:** Navigation and reserved-destination foundation implemented on Marketplace `main`; operational modules remain gated or pending  
 **Scope:** Authenticated Marketplace navigation for Individual Participant, Organisation Participant, Seller / Listing Manager and Marketplace Administrator  
 **Excluded:** Redesign of public Marketplace discovery, listing/transaction business logic, backend permission grants, database changes and production deployment.
 
