@@ -91,7 +91,11 @@ export function MarketplaceDashboardShell({
     (dashboard === "individual" && user?.applicationEntitlements?.marketplace.active === true) ||
     (dashboard === "organization" && Boolean(representation)) ||
     (dashboard === "seller" && (user?.marketplaceListingCapabilities?.length ?? 0) > 0) ||
-    (dashboard === "admin" && Boolean(requiredPermission && user?.marketplacePermissions?.includes(requiredPermission)));
+    (dashboard === "admin" && Boolean(
+      requiredPermission &&
+      user?.marketplaceAdministration?.active &&
+      user.marketplaceAdministration.permissions.includes(requiredPermission),
+    ));
 
   async function handleLogout() {
     try {

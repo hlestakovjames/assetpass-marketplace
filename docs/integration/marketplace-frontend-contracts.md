@@ -314,10 +314,10 @@ The Marketplace frontend now reserves the authenticated route structure for Indi
 - Individual Participant routes require the active Marketplace application entitlement returned by the shared identity service.
 - Organisation Participant routes require an effective Marketplace representative grant for the requested organisation ID.
 - Seller / Listing Manager routes remain hidden until the backend returns explicit resource-scoped listing capabilities. Seller capacity is delegated and is not a separate identity.
-- Marketplace Administrator routes require the exact Marketplace-scoped permission for each module. The frontend never infers this from Platform role names.
+- Marketplace Administrator routes require `marketplaceAdministration.active` and the exact Marketplace-scoped permission for each module. Backend identity resolution supplies `marketplaceAdministrator` (appointment details) and `marketplaceAdministration` (effective authority). The frontend never infers this from Platform role names.
 - Pending destinations issue no speculative API calls and show no fabricated records or actions.
 - Unknown module slugs return not-found.
 
-The backend mainline currently does not expose Marketplace Administrator permission claims or seller/listing capability claims through the Marketplace identity response. The optional client fields are reserved for a future approved contract; until then the corresponding navigation is hidden and direct routes are denied. Do not add a frontend workaround that calls an unapproved endpoint or treats an App Platform permission as Marketplace authority.
+Backend `main` exposes `marketplaceAdministrator` and `marketplaceAdministration` through identity resolution. The Marketplace client consumes the nested `marketplaceAdministration.permissions` list and requires `active === true` for each protected admin route. Seller/listing capability claims remain unavailable and their routes stay hidden. Do not add a frontend workaround that calls an unapproved endpoint or treats an App Platform permission as Marketplace authority. Production admin access remains gated until the backend migration and matching deployment are verified.
 
 See [Navigation Readiness Architecture](../navigation-readiness-architecture.md) for the complete route inventory, readiness rules and integration boundaries.

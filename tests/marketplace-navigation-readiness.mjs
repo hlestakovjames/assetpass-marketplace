@@ -3,6 +3,7 @@ import { readFileSync, existsSync } from "node:fs";
 
 const read = (path) => readFileSync(new URL(path, import.meta.url), "utf8");
 const registry = read("../src/config/marketplace-navigation.ts");
+const authClient = read("../src/features/authentication/auth-client.ts");
 const shell = read("../src/components/marketplace/marketplace-dashboard-shell.tsx");
 const pending = read("../src/components/marketplace/marketplace-module-pending-page.tsx");
 const accountHome = read("../src/components/marketplace/account-home.tsx");
@@ -37,7 +38,10 @@ for (const permission of [
 assert.match(shell, /applicationEntitlements\?\.marketplace\.active/, "Individual navigation must require Marketplace entitlement");
 assert.match(shell, /marketplaceOrganizationRepresentations/, "Organisation navigation must require an effective representative grant");
 assert.match(shell, /marketplaceListingCapabilities/, "Seller navigation must require explicit listing capability claims");
-assert.match(shell, /marketplacePermissions/, "Admin navigation must use Marketplace-scoped permission claims");
+assert.match(authClient, /marketplaceAdministration\?: \{/s, "The client identity type must model the backend Marketplace administration claim");
+assert.match(registry, /marketplaceAdministration\?\.active/, "Admin navigation must require active backend-resolved Marketplace administration authority");
+assert.match(shell, /marketplaceAdministration\?\.active/, "Admin routes must require active backend-resolved Marketplace administration authority");
+assert.doesNotMatch(shell, /user\?\.marketplacePermissions/, "Admin routes must not depend on the obsolete flattened permission claim");
 assert.match(shell, /requiredPermission/, "Admin destination access must require its exact permission");
 
 assert.match(pending, /Integration pending/, "Pending destinations must be clearly marked");
