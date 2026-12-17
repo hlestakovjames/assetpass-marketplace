@@ -137,7 +137,9 @@ export function marketplaceNavigationForUser(user: AuthenticatedUser | null): Ma
     groups.push(...groupItems(MARKETPLACE_NAVIGATION.seller));
   }
 
-  const marketplacePermissions = user.marketplacePermissions ?? [];
+  const marketplacePermissions = user.marketplaceAdministration?.active
+    ? user.marketplaceAdministration.permissions
+    : [];
   if (marketplacePermissions.length > 0) {
     const permittedAdminItems = MARKETPLACE_NAVIGATION.admin.filter(
       (item) => item.requiredPermission && marketplacePermissions.includes(item.requiredPermission),
