@@ -15,11 +15,22 @@ export type AuthenticatedUser = {
     expiresAt: string | null;
     authorityBasis: string;
   }>;
+  /** Backend-resolved Marketplace Administrator appointment; never inferred from a Platform role. */
+  marketplaceAdministrator?: {
+    active: boolean;
+    appointmentId: string | null;
+    permissions: string[];
+  };
+  /** Effective Marketplace administration authority, including the protected Global Administrator grant. */
+  marketplaceAdministration?: {
+    globalAdministrator: boolean;
+    active: boolean;
+    appointmentId: string | null;
+    permissions: string[];
+  };
   profile?: unknown;
   platformRoles?: string[];
   platformPermissions?: string[];
-  /** Marketplace-scoped permissions supplied by the backend when the control-plane identity contract is available. */
-  marketplacePermissions?: string[];
   /** Resource-scoped listing capabilities supplied by the backend when seller-authority contracts are available. */
   marketplaceListingCapabilities?: string[];
   organizations?: unknown[];
