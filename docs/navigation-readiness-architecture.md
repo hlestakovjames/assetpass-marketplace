@@ -1,6 +1,6 @@
 # Marketplace navigation readiness architecture
 
-**Status:** Navigation and reserved-destination foundation implemented on Marketplace `main`; operational modules remain gated or pending  
+**Status:** Navigation and reserved-destination foundation implemented on Marketplace `main`; Marketplace Administrator identity-claim integration is being reconciled against backend `main`; operational modules remain gated or pending  
 **Scope:** Authenticated Marketplace navigation for Individual Participant, Organisation Participant, Seller / Listing Manager and Marketplace Administrator  
 **Excluded:** Redesign of public Marketplace discovery, listing/transaction business logic, backend permission grants, database changes and production deployment.
 
@@ -33,9 +33,9 @@ The shared `MarketplaceDashboardShell` renders the same registry on desktop and 
 | Individual Participant | Requires backend-resolved `applicationEntitlements.marketplace.active`. |
 | Organisation Participant | Requires an effective `marketplaceOrganizationRepresentations` entry for the exact organisation ID. Organisation membership alone is insufficient. |
 | Seller / Listing Manager | Requires a non-empty backend-resolved `marketplaceListingCapabilities` claim. This claim is not currently returned by the Marketplace mainline identity contract, so the experience remains hidden and direct routes are blocked. |
-| Marketplace Administrator | Requires the exact `marketplacePermissions` claim for the requested module. Backend `main` contains the Marketplace permission scope/catalogue, appointment/permission entities, management controller and exact-permission guard. The current backend identity-resolution response does not expose `marketplacePermissions`, so navigation remains hidden and direct routes are blocked. Backend PRs #53/#56 remain open branches requiring reconciliation against the existing mainline foundations; App management UI PR #53 remains open. |
+| Marketplace Administrator | Requires `marketplaceAdministration.active === true` and the exact requested permission in `marketplaceAdministration.permissions`. Backend `main` returns both `marketplaceAdministrator` (the separate appointment) and `marketplaceAdministration` (effective authority, including the protected Global Administrator grant). Marketplace frontend consumes this canonical nested claim; it does not infer authority from Platform roles or use a flattened legacy `marketplacePermissions` field. Production access remains gated until the backend migrations are applied and the matching backend deployment is verified. |
 
-The optional `marketplacePermissions` and `marketplaceListingCapabilities` properties in the Marketplace client type are forward-compatible claim slots only. The current backend `/auth/me` response does not populate these claims. The frontend does not infer Marketplace authority from `platformRoles`, `platformPermissions`, organisation role labels, membership or account status. No unknown endpoint is called to populate these fields.
+The `marketplaceAdministrator` and `marketplaceAdministration` properties are backend-resolved identity claims. `marketplaceAdministrator` describes the separate appointment; `marketplaceAdministration` describes effective authority and its exact Marketplace permission set. Global Administrator authority is explicitly resolved by the backend and is not inferred from the platform role label in the frontend. Seller access remains independently gated by the explicit `marketplaceListingCapabilities` claim. No unknown endpoint is called to populate either claim.
 
 For Marketplace Administrator modules, navigation is filtered by the exact registered keys from backend Part 3:
 - `marketplace.overview.view`
@@ -113,7 +113,9 @@ The current backend mainline does not provide the listing/offer/transaction APIs
 - [ ] Individual access requires active Marketplace entitlement.
 - [ ] Organisation access requires an effective representative grant for the exact organisation ID.
 - [ ] Seller access requires an explicit backend listing-capability claim.
-- [ ] Admin access requires the exact Marketplace permission for each module.
+- [ ] Admin access requires `marketplaceAdministration.active` and the exact Marketplace permission for each module.
+- [ ] Global Administrator Marketplace authority is accepted only through the backend-resolved `marketplaceAdministration` claim, never by frontend role-name inference.
+- [ ] Marketplace Administrator appointment metadata remains distinct from effective Marketplace administration permissions.
 - [ ] Pending entries are non-interactive and reserved routes show no fabricated data/actions.
 - [ ] Unknown slugs return not-found.
 - [ ] `/account` is a Marketplace dashboard and contains no duplicate central profile, password, security, session or App-access management.
